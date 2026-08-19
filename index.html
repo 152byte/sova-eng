@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>паша крутой англичанен</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Unbounded:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --paper:#fcfbf6; --ink:#22304d; --blue:#2b52dd; --red:#e8524a;
+  --yellow:#ffd23f; --green:#2fa36b; --pink:#ff8fb2; --purple:#7a4de8;
+  --orange:#ff9f2e; --crimson:#e0217a; --line:rgba(43,82,221,.12);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Nunito',system-ui,sans-serif; color:var(--ink);
+  background-color:var(--paper); min-height:100vh; overflow-x:hidden;
+  background-image:
+    linear-gradient(90deg,transparent 0 78px,rgba(232,82,74,.35) 78px 80px,transparent 80px),
+    repeating-linear-gradient(to bottom,transparent 0 34px,var(--line) 34px 35px);
+}
+@media (max-width:760px){
+  body{background-image:repeating-linear-gradient(to bottom,transparent 0 34px,var(--line) 34px 35px)}
+}
+.holes{position:fixed;left:24px;top:0;bottom:0;width:40px;display:flex;flex-direction:column;justify-content:space-around;align-items:center;pointer-events:none;z-index:1;will-change:transform}
+.holes i{width:22px;height:22px;border-radius:50%;background:#e9e7dd;box-shadow:inset 0 2px 4px rgba(0,0,0,.18),0 1px 0 #fff}
+@media (max-width:760px){.holes{display:none}}
+.doodles span{position:fixed;font-family:'Caveat',cursive;color:rgba(34,48,77,.26);z-index:0;pointer-events:auto;cursor:pointer;animation:float 9s ease-in-out infinite alternate;transition:color .15s}
+.doodles span:hover{color:rgba(34,48,77,.55)}
+@keyframes float{from{transform:translateY(-9px) rotate(var(--r,6deg))}to{transform:translateY(11px) rotate(calc(var(--r,6deg) * -1))}}
+.d1{top:13%;right:5%;font-size:2.1rem;--r:8deg;animation-delay:-2s}
+.d2{top:38%;right:9%;font-size:1.7rem;--r:-10deg;animation-delay:-5s;color:rgba(232,82,74,.35)}
+.d3{bottom:20%;right:4%;font-size:1.5rem;--r:5deg;animation-delay:-1s}
+.d4{top:64%;left:3%;font-size:1.6rem;--r:-7deg;animation-delay:-3s;color:rgba(47,163,107,.4)}
+.d5{bottom:8%;left:6%;font-size:1.5rem;--r:6deg;animation-delay:-6s}
+.d6{top:22%;left:9%;font-size:2rem;--r:12deg;animation-delay:-4s}
+@media (max-width:900px){.d3,.d5,.d6{display:none}}
+
+.site-head{position:relative;z-index:2;padding:22px clamp(20px,6vw,64px) 0}
+@media (min-width:761px){.site-head{padding-left:110px}}
+.logo{display:inline-flex;flex-direction:row;align-items:center;gap:16px;cursor:pointer;width:max-content;background:none;border:none;text-align:left}
+.logo-owl{flex:0 0 auto;width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:3px 4px 0 rgba(34,48,77,.3);overflow:hidden;transform:rotate(-4deg)}
+.logo-owl img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-col{display:inline-flex;flex-direction:column}
+.logo-en{font-family:'Unbounded';font-weight:900;font-size:clamp(1.4rem,3vw,2rem);letter-spacing:.06em;color:var(--ink)}
+.logo-en b{color:var(--red)}
+.logo svg{width:220px;max-width:100%;height:10px;margin-top:-2px}
+.logo-sub{font-family:'Caveat',cursive;font-size:1.3rem;color:rgba(34,48,77,.75);transform:rotate(-1.5deg);cursor:pointer}
+.logo-sub:hover{color:var(--red)}
+
+main{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:clamp(14px,3vw,36px) clamp(20px,6vw,64px) 60px}
+@media (min-width:761px){main{padding-left:110px}}
+.screen{display:none}
+.screen.active{display:block;animation:screenIn .4s cubic-bezier(.2,.7,.3,1)}
+@keyframes screenIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.overline{font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;color:var(--red);display:flex;align-items:center;gap:10px;margin-top:10px}
+.overline::before{content:'';width:34px;height:3px;background:var(--red)}
+h1{font-family:'Unbounded';font-weight:900;font-size:clamp(2.1rem,5.4vw,3.8rem);line-height:1.08;margin:14px 0 18px}
+.hl{background:linear-gradient(180deg,transparent 55%,rgba(255,210,63,.9) 55% 94%,transparent 94%);padding:0 .12em}
+.lead{font-size:1.05rem;font-weight:600;max-width:46ch;color:rgba(34,48,77,.85)}
+
+.sticky{position:relative;padding:22px 28px 20px;font-family:'Caveat',cursive;font-size:1.45rem;line-height:1.35;box-shadow:4px 6px 0 rgba(34,48,77,.14);transition:transform .2s;border:none}
+.sticky::before{content:'';position:absolute;top:-11px;left:50%;width:84px;height:22px;transform:translateX(-50%) rotate(-2deg);background:rgba(255,255,255,.55);border:1px solid rgba(34,48,77,.12)}
+.sticky-m{background:var(--crimson);color:#fff;transform:rotate(3deg);cursor:pointer;display:block;margin:6px 0 26px auto;width:max-content;box-shadow:4px 6px 0 rgba(34,48,77,.35)}
+.sticky-m:hover{transform:rotate(0) translateY(-4px)}
+.pixel-word{font-family:'Press Start 2P',monospace;font-size:1.15rem;display:flex;gap:4px;justify-content:center}
+.pixel-word span{display:inline-block;animation:pix .9s ease-in-out infinite;animation-delay:calc(var(--i)*.12s);text-shadow:2px 2px 0 rgba(0,0,0,.4)}
+@keyframes pix{0%,100%{transform:translateY(0);color:#fff}50%{transform:translateY(-6px);color:var(--yellow)}}
+
+#lesson-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px 26px;padding-top:20px}
+.lesson-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:22px 42px 20px;background:var(--yellow);border:none;cursor:pointer;text-align:left;box-shadow:5px 7px 0 rgba(34,48,77,.9);transform:rotate(-2deg);transition:transform .22s,box-shadow .22s}
+.lesson-btn:nth-child(even){transform:rotate(2deg)}
+.lesson-btn::before{content:'';position:absolute;top:-13px;left:30px;width:92px;height:24px;background:rgba(255,255,255,.55);border:1px solid rgba(34,48,77,.15);transform:rotate(-4deg)}
+.lesson-btn::after{content:'';position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 26px 26px;border-color:transparent transparent rgba(34,48,77,.18) transparent}
+.lesson-btn:hover{transform:rotate(0) translateY(-5px);box-shadow:9px 13px 0 rgba(34,48,77,.9)}
+.lesson-btn:active{transform:translateY(0);box-shadow:3px 4px 0 rgba(34,48,77,.9)}
+.lb-top{display:block;font-family:'Caveat',cursive;font-size:1.5rem;transform:rotate(-1deg)}
+.lb-num{display:block;font-family:'Unbounded';font-weight:900;font-size:clamp(2rem,4vw,2.8rem);line-height:1.1}
+.lb-sub{display:block;font-weight:800;font-size:.85rem;margin-top:6px;opacity:.8}
+
+.back{background:none;border:none;font:700 1rem 'Nunito',sans-serif;cursor:pointer;color:var(--ink);opacity:.75;padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}
+.back:hover{opacity:1;border-color:var(--red);transform:translateX(-3px)}
+h2{font-family:'Unbounded';font-weight:900;font-size:clamp(1.7rem,4vw,2.6rem)}
+.lesson-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:18px 0 6px}
+.lesson-progress{display:flex;align-items:center;gap:12px}
+.lp-bar{width:200px;height:13px;border:2px solid var(--ink);background:#fff;border-radius:99px;overflow:hidden}
+.lp-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--green) 0 8px,#47bd85 8px 16px);transition:width .6s cubic-bezier(.2,.7,.3,1)}
+.lp-text{font-weight:800;font-size:.85rem;white-space:nowrap}
+.lesson-sub{font-family:'Caveat',cursive;font-size:1.55rem;transform:rotate(-1deg);margin:12px 0 26px;color:rgba(34,48,77,.8)}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px 22px;padding-top:14px}
+.topic-card{--tc:var(--blue);position:relative;text-align:left;background:#fff;border:2px solid var(--ink);padding:22px 18px 18px;cursor:pointer;box-shadow:5px 6px 0 rgba(34,48,77,.85);display:flex;flex-direction:column;gap:6px;min-height:158px;font-family:'Nunito',sans-serif;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.topic-card:nth-child(odd){transform:rotate(-1deg)}
+.topic-card:nth-child(even){transform:rotate(1deg)}
+.topic-card:hover{transform:rotate(0) translateY(-5px);box-shadow:8px 11px 0 rgba(34,48,77,.85)}
+.topic-card::before{content:'';position:absolute;top:-12px;left:14px;width:56px;height:12px;background:var(--tc);border:2px solid var(--ink);border-bottom:none}
+.tc-num{position:absolute;top:-16px;right:14px;width:36px;height:36px;display:grid;place-items:center;background:var(--tc);color:#fff;border:2px solid var(--ink);border-radius:50%;font-family:'Unbounded';font-weight:700;font-size:.95rem;transform:rotate(8deg)}
+.tc-title{font-family:'Unbounded';font-weight:700;font-size:1.1rem;margin-top:6px;line-height:1.2}
+.tc-formula{font-family:'Caveat',cursive;font-size:1.2rem;color:var(--tc)}
+.tc-count{font-size:.8rem;font-weight:700;opacity:.6;margin-top:auto}
+.tc-done{position:absolute;bottom:-12px;right:-12px;background:var(--green);color:#fff;border:2px solid var(--ink);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;font-weight:900;font-size:1.1rem;transform:rotate(-12deg);box-shadow:2px 3px 0 rgba(34,48,77,.4)}
+
+.topic-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:16px 0 18px}
+.topic-formula{font-family:'Caveat',cursive;font-size:1.5rem;background:#fff;border:2px solid var(--ink);padding:4px 16px;transform:rotate(-1.5deg);box-shadow:3px 4px 0 rgba(34,48,77,.25)}
+.rule{position:relative;margin:14px 0 30px;padding:20px 22px 18px;background:#eef2ff;border:2px dashed var(--blue);max-width:660px;font-weight:600;line-height:1.55}
+.rule::before{content:'правило ✏️';position:absolute;top:-15px;left:14px;background:var(--blue);color:#fff;font:700 .78rem 'Unbounded';padding:4px 12px;transform:rotate(-2deg)}
+.rule b{color:var(--blue)}
+.items{max-width:780px}
+.item{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-bottom:1px dashed rgba(34,48,77,.2)}
+.item:last-child{border-bottom:none}
+.item-num{flex:0 0 auto;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--red);color:var(--red);border-radius:50%;font-weight:800;font-size:.85rem;transform:translateY(4px)}
+.item-text{font-size:1.15rem;font-weight:600;line-height:2.1}
+.text-para{font-size:1.15rem;font-weight:600;line-height:2.1;margin-bottom:10px}
+.text-para:last-child{margin-bottom:0}
+.click-para{font-size:1.15rem;font-weight:600;line-height:2.3;margin-bottom:16px}
+.click-para:last-child{margin-bottom:0}
+.w{cursor:pointer;padding:0 2px;border-radius:4px;border-bottom:2px dashed transparent;transition:background .15s,border-color .15s}
+.w:hover{background:rgba(255,210,63,.35)}
+.w.sel{background:rgba(255,210,63,.75);border-bottom-color:var(--ink)}
+.w.ok{background:rgba(47,163,107,.2);color:var(--green);border-bottom-color:var(--green)}
+.w.bad{background:rgba(232,82,74,.15);color:var(--red);border-bottom-color:var(--red);animation:shake .4s}
+
+.hint{font-family:'Caveat',cursive;font-size:1.15rem;color:rgba(34,48,77,.5);margin-right:2px}
+.gap{font-family:'Caveat',cursive;font-weight:700;font-size:1.35em;color:var(--blue);border:none;border-bottom:2px dashed rgba(34,48,77,.55);background:transparent;text-align:center;padding:0 4px;outline:none;min-width:4ch;transition:background .25s,border-color .25s}
+.gap:focus{border-bottom:2px solid var(--blue);background:rgba(255,210,63,.4)}
+.gap.ok{color:var(--green);border-bottom:2px solid var(--green);background:rgba(47,163,107,.12);animation:pop .35s}
+.gap.bad{color:var(--red);border-bottom:2px solid var(--red);background:rgba(232,82,74,.1);animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.reveal{font-family:'Caveat',cursive;font-weight:700;color:var(--green);font-size:1.2rem;margin-left:6px}
+.topic-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:30px 0 10px}
+.btn{font-family:'Unbounded';font-weight:700;font-size:.95rem;border:2px solid var(--ink);cursor:pointer;padding:13px 26px;box-shadow:4px 5px 0 var(--ink);transition:transform .18s,box-shadow .18s}
+.btn:hover{transform:translate(-2px,-3px);box-shadow:7px 9px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink)}
+.score-chip{font-weight:800;background:#fff;border:2px solid var(--ink);padding:8px 14px;box-shadow:3px 4px 0 rgba(34,48,77,.3);transform:rotate(1deg)}
+.banner{margin-top:22px;padding:18px 24px;font-weight:800;font-size:1.1rem;border:2px solid var(--ink);box-shadow:5px 6px 0 rgba(34,48,77,.25);transform:rotate(-.5deg);animation:screenIn .35s;max-width:660px}
+.banner.win{background:#e2f6ea}
+.banner.mid{background:#fff6c9}
+.banner.low{background:#ffe3e1}
+.cf{position:fixed;width:10px;height:14px;z-index:999;pointer-events:none;border-radius:2px}
+footer{position:relative;z-index:2;text-align:center;padding:26px;font-family:'Caveat',cursive;font-size:1.3rem;color:rgba(34,48,77,.55)}
+.footer-text{cursor:pointer;transition:color .15s;display:inline-block;padding:4px 8px}
+.footer-text:hover{color:var(--red)}
+
+.peek{position:fixed;left:90px;bottom:0;width:74px;height:38px;background:var(--pink);border:3px solid var(--ink);border-bottom:none;border-radius:74px 74px 0 0;cursor:pointer;z-index:60}
+.peek::after{content:'';position:absolute;top:9px;left:50%;transform:translateX(-50%);width:28px;height:10px;border-radius:99px;background:rgba(255,255,255,.5)}
+.peek:hover{filter:brightness(1.08)}
+@media (max-width:760px){.peek{left:18px}}
+
+.mega{position:fixed;inset:0;z-index:200;background:rgba(34,48,77,.6);overflow:hidden}
+.mega[hidden]{display:none}
+.mega-wrap{height:100%;display:flex;align-items:center;justify-content:center}
+.mega-penis{position:relative;width:58vmin;height:94vmin;cursor:pointer;filter:drop-shadow(8px 10px 0 rgba(0,0,0,.25))}
+.mega-penis.enter{animation:megaEnter 3s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes megaEnter{0%{transform:translate(-46vw,44vh) scale(.12)}100%{transform:translate(0,0) scale(1)}}
+.mega-penis.tapped{animation:squish .18s}
+@keyframes squish{50%{transform:scale(.95,.9)}}
+.mega.evap .mega-penis{animation:evap .7s forwards}
+@keyframes evap{30%{transform:scale(1.06)}100%{transform:translateY(-25%) scale(1.5) rotate(18deg);opacity:0;filter:blur(14px)}}
+.mp-shaft{position:absolute;top:20vmin;bottom:16vmin;left:50%;transform:translateX(-50%);width:21vmin;background:var(--pink);border:4px solid var(--ink);border-radius:21vmin}
+.mp-ball{position:absolute;bottom:0;width:24vmin;height:24vmin;background:var(--pink);border:4px solid var(--ink);border-radius:50%}
+.mp-ball.l{left:calc(50% - 22vmin)}
+.mp-ball.r{left:calc(50% - 2vmin)}
+.mp-head{position:absolute;top:0;left:50%;transform:translateX(-50%);width:36vmin;height:27vmin;background:var(--pink);border:4px solid var(--ink);border-radius:50% 50% 46% 46%;z-index:2}
+.mp-head::after{content:'';position:absolute;top:18%;left:16%;width:26%;height:20%;border-radius:50%;background:rgba(255,255,255,.55);transform:rotate(-20deg)}
+
+.sova-eyes{position:fixed;inset:0;background:#000;z-index:500;opacity:0;transition:opacity .3s;pointer-events:none}
+.sova-eyes[hidden]{display:none}
+.sova-eyes.on{opacity:1}
+.eyes-pair{position:absolute;left:50%;top:50%;display:flex;gap:7vmin;opacity:0;transition:opacity .12s;transform:translate(-50%,-50%)}
+.eye{position:relative;width:15vmin;height:19vmin;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff7cf 0%,#ffe27a 25%,#ffd23f 55%,#c98a1a 85%,#7a520c 100%);box-shadow:0 0 7vmin 1.6vmin rgba(255,210,63,.5)}
+.eye::after{content:'';position:absolute;left:50%;top:52%;width:52%;height:46%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 50% 45%,#241505 0%,#000 70%)}
+.eye::before{content:'';position:absolute;left:36%;top:30%;width:16%;height:13%;border-radius:50%;background:#fff;z-index:2}
+
+.scream{position:fixed;inset:0;background:#000;z-index:600;display:flex;align-items:center;justify-content:center}
+.scream[hidden]{display:none}
+.scream video{width:100%;height:100%;object-fit:cover}
+
+.game{position:fixed;inset:0;z-index:400;background:#3d2817;touch-action:none;cursor:pointer;overflow:hidden}
+.game[hidden]{display:none}
+.game canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+.game-hud{position:fixed;top:18px;left:50%;transform:translateX(-50%);font-family:'Press Start 2P',monospace;font-size:1.6rem;color:#ffd23f;text-shadow:3px 3px 0 #000,4px 4px 0 rgba(0,0,0,.5);z-index:2;pointer-events:none}
+.game-msg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Press Start 2P',monospace;font-size:.95rem;color:#fff;background:#3d2817;border:4px solid #ffd23f;box-shadow:8px 8px 0 rgba(0,0,0,.8);padding:20px 24px;text-align:center;line-height:2.1;z-index:2;pointer-events:none;max-width:86vw}
+.game-msg .small{font-size:.6rem;opacity:.7;margin-top:8px}
+.game-close{position:fixed;top:14px;right:14px;z-index:3;font-family:'Press Start 2P',monospace;font-size:.8rem;background:#e8524a;color:#fff;border:3px solid #fff;padding:9px 11px;cursor:pointer;box-shadow:3px 3px 0 #000}
+
+@media (max-width:600px){.item-text,.text-para,.click-para{font-size:1.02rem}.topic-grid{gap:24px 14px}#lesson-buttons{gap:28px 14px}.lesson-btn{padding:18px 24px 16px}.logo-owl{width:56px;height:56px}}
+</style>
+</head>
+<body>
+
+<div class="holes" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="doodles" aria-hidden="true">
+  <span class="d1" data-sfx="67">67</span>
+  <span class="d2" data-sfx="star">★</span>
+  <span class="d3" data-sfx="plane">✈</span>
+  <span class="d4" data-sfx="67">67</span>
+  <span class="d5" data-sfx="star">★</span>
+  <span class="d6" data-sfx="plane">✈</span>
+</div>
+
+<header class="site-head">
+  <button class="logo" data-go="#/">
+    <span class="logo-owl"><img src="sova.png" alt="сова"></span>
+    <span class="logo-col">
+      <span class="logo-en"><b>SSS</b>OVA ENGLISH</span>
+        <svg viewBox="0 0 220 10" aria-hidden="true">
+            <path d="M2 6 Q 12 1 22 6 T 42 6 T 62 6 T 82 6 T 102 6 T 122 6 T 142 6 T 162 6 T 182 6 T 202 6 T 222 6 T 242 6 T 262 6 T 282 6 T 302 6 T 322 6 T 342 6 T 362 6 T 382 6 T 402 6 T 418 6" fill="none" stroke="#e8524a" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      <span class="logo-sub">1000-7</span>
+    </span>
+  </button>
+</header>
+
+<main>
+  <section id="screen-home" class="screen">
+    <p class="overline">пашка is learning english</p>
+    <h1><span class="hl">Грамматика<br></span></h1>
+    <button class="sticky sticky-m" id="gameSticker">
+      <span class="pixel-word"><span style="--i:0">g</span><span style="--i:1">a</span><span style="--i:2">y</span><span style="--i:3">m</span><span style="--i:4">e</span></span>
+    </button>
+    <div id="lesson-buttons"></div>
+  </section>
+
+  <section id="screen-lesson" class="screen">
+    <button class="back" data-go="#/">← на главную</button>
+    <div class="lesson-head">
+      <h2 id="lesson-title"></h2>
+      <div class="lesson-progress">
+        <div class="lp-bar"><i id="lp-fill"></i></div>
+        <span class="lp-text" id="lp-text"></span>
+      </div>
+    </div>
+    <p class="lesson-sub">дахуища заданий там 👇</p>
+    <div class="topic-grid" id="topic-grid"></div>
+  </section>
+
+  <section id="screen-topic" class="screen">
+    <button class="back" id="topic-back">← к темам</button>
+    <div class="topic-head">
+      <h2 id="topic-title"></h2>
+      <span class="topic-formula" id="topic-formula"></span>
+    </div>
+    <div class="rule" id="topic-rule"></div>
+    <div class="items" id="items"></div>
+    <div class="topic-actions">
+      <button class="btn btn-primary" id="check-btn">Проверить ✓</button>
+      <button class="btn btn-ghost" id="reset-btn">Сбросить</button>
+      <span class="score-chip" id="score-chip" hidden></span>
+    </div>
+    <div class="banner" id="result-banner" hidden></div>
+  </section>
+</main>
+
+<footer><span class="footer-text">паша лох</span></footer>
+
+<div class="peek" id="peek" hidden></div>
+
+<div class="mega" id="mega" hidden>
+  <div class="mega-wrap">
+    <div class="mega-penis" id="megaPenis">
+      <div class="mp-shaft"></div>
+      <div class="mp-ball l"></div>
+      <div class="mp-ball r"></div>
+      <div class="mp-head"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sova-eyes" id="sovaEyes" hidden>
+  <div class="eyes-pair" id="eyesPair">
+    <div class="eye"></div>
+    <div class="eye"></div>
+  </div>
+</div>
+
+<div class="scream" id="scream" hidden>
+  <video id="booVideo" playsinline></video>
+</div>
+
+<div class="game" id="game" hidden>
+  <canvas id="gameCanvas"></canvas>
+  <div class="game-hud" id="gameScore">0</div>
+  <div class="game-msg" id="gameMsg" hidden></div>
+  <button class="game-close" id="gameClose">✕</button>
+</div>
+
+<script>
+const LESSONS = [
+{
+  title:"Занятие 1 · Present Tenses",
+  topics:[
+    {id:"tobe",title:"to be",formula:"am · is · are",color:"#2b52dd",
+      rule:"<b>am</b> — для <b>I</b> · <b>is</b> — для <b>he / she / it</b> · <b>are</b> — для <b>you / we / they</b>.",
+      items:[
+        {q:"I {am} a student."},{q:"My best friend {is} very kind."},{q:"We {are} in the same class."},
+        {q:"They {are} at home now."},{q:"She {is} ten years old."},{q:"The books {are} on the table."},
+        {q:"It {is} a sunny day today."},{q:"I {am} not tired at all."},{q:"You {are} ready for the test."},
+        {q:"London {is} the capital of the UK."}
+      ]},
+    {id:"present-simple",title:"Present Simple",formula:"V₁ / V₁+s · do/does",color:"#e8524a",
+      rule:"Регулярные действия и факты. Для <b>he/she/it</b> добавляем <b>-s</b>. Вопросы и отрицания — через <b>do / does</b>.",
+      items:[
+        {q:"She (go) {goes} to school every day."},{q:"I (like) {like} pizza with cheese."},
+        {q:"He (play) {plays} football on Sundays."},{q:"We (live) {live} in a big city."},
+        {q:"My cat (sleep) {sleeps} all day long."},{q:"They {don't|do not} (watch) {watch} TV in the morning."},
+        {q:"{Do} you speak English?"},{q:"She {doesn't|does not} like coffee."},
+        {q:"Where {does} he work?"},{q:"The lesson (start) {starts} at 9 o'clock."}
+      ]},
+    {id:"present-continuous",title:"Present Continuous",formula:"am/is/are + V-ing",color:"#2fa36b",
+      rule:"Происходит <b>прямо сейчас</b>: <b>am/is/are + V-ing</b>. Подсказки: now, at the moment, Look!, Listen!",
+      items:[
+        {q:"I {am} reading a book now."},{q:"She {is} watching TV at the moment."},
+        {q:"They {are} playing football right now."},{q:"Look! It {is} raining outside."},
+        {q:"We {are} having lunch at the moment."},{q:"He is (read) {reading} an interesting book now."},
+        {q:"Listen! Someone is (sing) {singing}."},{q:"I am (listen) {listening} to music right now."},
+        {q:"Be quiet! The baby {is} sleeping."},{q:"Why {are} you laughing?"}
+      ]},
+    {id:"present-perfect",title:"Present Perfect",formula:"have/has + V₃",color:"#ff9f2e",
+      rule:"Результат к настоящему: <b>have/has + V₃</b>. Подсказки: already, just, ever, never, yet.",
+      items:[
+        {q:"I {have} finished my homework."},{q:"She {has} visited London twice."},
+        {q:"We {have} seen this film already."},{q:"He {has} lost his keys again."},
+        {q:"They have (do) {done} all their work."},{q:"I have (read) {read} this book."},
+        {q:"She has (eat) {eaten} breakfast."},{q:"{Have} you ever been to Paris?"},
+        {q:"He has never (try) {tried} sushi."},{q:"We have (be) {been} friends for years."}
+      ]},
+    {id:"present-perfect-continuous",title:"Pres. Perf. Continuous",formula:"have/has been + V-ing",color:"#7a4de8",
+      rule:"Началось в прошлом и <b>длится до сих пор</b>: <b>have/has been + V-ing</b>. Подсказки: for, since, all day.",
+      items:[
+        {q:"I {have} been waiting for 20 minutes."},{q:"She {has} been studying all day."},
+        {q:"We have {been} reading this book since Monday."},
+        {q:"They have been (play) {playing} football since morning."},
+        {q:"How long {have} you been learning English?"},{q:"It has been (rain) {raining} all day."},
+        {q:"He has been (work) {working} for ten hours."},
+        {q:"I have been (talk) {talking} to you for ten minutes!"},
+        {q:"She has been (cry) {crying} — her eyes are red."},{q:"We have been (live) {living} here since 2015."}
+      ]}
+  ]
+},
+{
+  title:"Занятие 2 · Past Tenses",
+  topics:[
+    {id:"tobe-past",title:"to be (Past)",formula:"was · were",color:"#2b52dd",
+      rule:"<b>was</b> — для <b>I/he/she/it</b> · <b>were</b> — для <b>you/we/they</b>.",
+      items:[
+        {q:"I {was} at school yesterday."},{q:"She {was} very tired last night."},
+        {q:"We {were} in the park on Sunday."},{q:"They {were} happy to see us."},
+        {q:"He {was} a good student."},{q:"It {was} cold yesterday morning."},
+        {q:"You {were} late for the lesson."},{q:"The books {were} on the shelf."},
+        {q:"I {was} not at home at 5 p.m."},{q:"{Were} they at the cinema?"}
+      ]},
+    {id:"ps-ex1",title:"Past Simple 1 · утв/отриц",formula:"V₂ / didn't + V₁",color:"#e8524a",
+      rule:"Утверждения — V₂. Отрицания — <b>didn't + V₁</b>. Неправильные глаголы запоминаем!",
+      items:[
+        {q:"We (to play) {played} chess with Tomas yesterday."},
+        {q:"Natalie (to stay) {stayed} at the hotel."},
+        {q:"She (not to know) {didn't know|did not know} my address."},
+        {q:"They (to see) {saw} something interesting."},
+        {q:"I (not to understand) {didn't understand|did not understand} those words."},
+        {q:"You (to hear) {heard} the order."},
+        {q:"Our parents (not to trust) {didn't trust|did not trust} doctors."},
+        {q:"Helen (to have) {had} an idea."},
+        {q:"He (not to feel) {didn't feel|did not feel} any difference."},
+        {q:"I (to know) {knew} it!"}
+      ]},
+    {id:"ps-ex2",title:"Past Simple 2 · вопросы",formula:"Did + S + V₁?",color:"#e8524a",
+      rule:"Вопросы: <b>Did + подлежащее + V₁</b>. Глагол в начальной форме!",
+      items:[
+        {q:"{Did} she (to ask) {ask} any questions?"},
+        {q:"{Did} you (to see) {see} them running?"},
+        {q:"{Did} Alice (to come back) {come back} home?"},
+        {q:"{Did} they (to notice) {notice} anything?"},
+        {q:"When {did} Sandy (to buy) {buy} this necklace?"},
+        {q:"How much {did} you (to pay) {pay} for water?"},
+        {q:"What {did} you (to find) {find} on the ground?"},
+        {q:"Why {did} you (to cry) {cry}?"}
+      ]},
+    {id:"ps-ex3",title:"Past Simple 3 · всё вместе",formula:"3 формы",color:"#e8524a",
+      rule:"Смешанная тренировка Past Simple: утверждения, отрицания, вопросы.",
+      items:[
+        {q:"I (to make) {made} a mistake."},{q:"We (to break) {broke} the rules."},
+        {q:"Denise (to share) {shared} her Birthday photos."},
+        {q:"People (not to like) {didn't like|did not like} the stranger."},
+        {q:"{Did} I (to say) {say} anything wrong?"},
+        {q:"{Did} your aunt (to watch) {watch} that movie yesterday?"},
+        {q:"You (not to promise) {didn't promise|did not promise} Danny to help."},
+        {q:"She (to cut) {cut} a sheet of paper."}
+      ]},
+    {id:"ps-ex4",title:"Past Simple 4 · ошибки",formula:"привет",color:"#e8524a",mode:"click",
+      rule:"Выдели ошибки, нажимая на слова, затем жми «Проверить». Всего в тексте <b>5 ошибок</b>.",
+      items:[
+        {q:"Rick didn't [woke|wake] up the next day. He [sleeped|slept] all week. When he woke up there was no one around. He came out of his room and [go|went] outside. The street looked empty. 'What happened?' He asked himself. 'Where did everyone [went|go]?' Then he noticed someone around the corner. A woman lay on the ground. She did not [looked|look] alive. But then she moved."}
+      ]},
+    {id:"pc-ex1",title:"Past Cont. 1 · утв/отриц",formula:"was/were + V-ing",color:"#2fa36b",
+      rule:"Действие длилось в момент в прошлом. <b>was/were + V-ing</b>. Отрицание: <b>wasn't/weren't + V-ing</b>.",
+      items:[
+        {q:"She (to take) {was taking} an English lesson at seven o'clock last evening."},
+        {q:"Hi, Lucy! We (to talk) {were} just {talking} about you."},
+        {q:"Alfred (not to sing) {wasn't singing|was not singing}, he (to scream) {was screaming}."},
+        {q:"I (to talk) {was talking} to Michael when he asked me about my father."},
+        {q:"The plane (to take off) {was taking off} when a passenger felt sick."},
+        {q:"I was in the car, but I (not to drive) {wasn't driving|was not driving}."},
+        {q:"Ben (to kid) {was} just {kidding}, he didn't want to hurt you."},
+        {q:"No, I (not to sleep) {wasn't sleeping|was not sleeping} when you gave me a call."}
+      ]},
+    {id:"pc-ex2",title:"Past Cont. 2 · вопросы",formula:"Was/Were + S + V-ing?",color:"#2fa36b",
+      rule:"Вопрос: <b>Was/Were + подлежащее + V-ing?</b>",
+      items:[
+        {q:"What (to do) {were} you {doing} from six to seven o'clock last evening?"},
+        {q:"(to work) {Were} they {working} when you came with inspection?"},
+        {q:"Which star (to shine) {was shining} brighter last night?"},
+        {q:"What (to feel) {were} you {feeling}?"},
+        {q:"(to talk) {Was} she {talking} about me before I came in?"}
+      ]},
+    {id:"pc-ex3",title:"Past Cont. 3 · vs Simple",formula:"when / while",color:"#2fa36b",
+      rule:"Past Continuous — фон (долгое). Past Simple — прерывающее (короткое). <b>When</b> → Simple, <b>While</b> → Continuous.",
+      items:[
+        {q:"They (to discuss) {were discussing} something when I looked at the window."},
+        {q:"While we (to watch) {were watching} the movie I (to understand) {understood} I had already watched it."},
+        {q:"Kelly (to wear) {was wearing} her new dress when Alan (to meet) {met} her."},
+        {q:"When I (to meet) {met} your mother, she (to read) {was reading} a book in the park."},
+        {q:"Norman (to go) {went} to work every day. He (not to want) {didn't want|did not want} days off."},
+        {q:"We (to talk) {were talking} about our teacher when she said: '(to talk) {Were} you {talking} about me?'"}
+      ]},
+    {id:"pc-ex4",title:"Past Cont. 4 · выбор",formula:"перевод",color:"#2fa36b",
+      rule:"Выбери правильную форму. Длительное = Continuous, короткое = Simple.",
+      items:[
+        {q:"Я слушал Хелен, когда ты перебил её. → I {was listening} to Helen when you interrupted her."},
+        {q:"Она читала, когда зазвонил телефон. → She {was reading} a book when the phone rang."},
+        {q:"Мы ужинали, когда он пришёл. → We {were having} dinner when he came."},
+        {q:"Я гулял, когда начался дождь. → I {was walking} when it started to rain."}
+      ]},
+    {id:"pc-ex5",title:"Past Cont. 5 · ошибки",formula:"привет",color:"#2fa36b",mode:"click",
+      rule:"Отметь слова с ошибками, нажимая на них, затем жми «Проверить».",
+      items:[
+        {q:"When Jim [looking|was looking] a job, Nick told him to ask Mr. Ryan. Nick said that Mr. Ryan [needing|needed] a good driver. But when Jim came to his office, Mr. Ryan said that they weren't [hire|hiring] at that time."},
+        {q:"Jim asked Mr. Ryan if someone else needed a driver. Mr. Ryan said, \"You know, I [were|was] just thinking about Mr. Jason. You should ask him.\""},
+        {q:"Jim thanked him and [coming|came] to Mr. Jason. 'Actually, Jim, I [looking|am looking] for a truck driver', he said."},
+        {q:"\"No problem, I can drive anything. Here is my driving license.\""},
+        {q:"While Mr. Jason [read|was reading] his CV and license, Jim said, \"I have ten years experience.\""},
+        {q:"\"Okay, then.\""}
+      ]},
+    {id:"pp-ex1",title:"Past Perfect 1 · форма",formula:"had + V₃",color:"#ff9f2e",
+      rule:"<b>had + V₃</b> (третья форма). «Позапрошедшее» время.",
+      items:[
+        {q:"I (to forget) {had forgotten} your name."},
+        {q:"We (to take) {had taken} a break."},
+        {q:"She (to check) {had checked} my homework."},
+        {q:"I (not to lose) {had not lost} a map."},
+        {q:"He (not to build) {had not built} a house."},
+        {q:"We (not to spend) {had not spent} our money."},
+        {q:"(to translate) {Had} you {translated} the article?"},
+        {q:"(to take) {Had} Steven {taken} a picture?"},
+        {q:"What (to tell) {had} you {told} Mary?"}
+      ]},
+    {id:"pp-ex2",title:"Past Perfect 2 · vs Simple",formula:"had+V₃ / V₂",color:"#ff9f2e",
+      rule:"Past Perfect — действие ДО другого действия в прошлом (Past Simple).",
+      items:[
+        {q:"He (to give) {had given} you a chance you (not to use) {didn't use|did not use}."},
+        {q:"Chloe (to be) {was} happy because she (to find) {had found} her ring."},
+        {q:"He (not to find) {didn't find|did not find} the key that he (to lose) {had lost}."},
+        {q:"After we (to fix) {had fixed} the equipment, something (to go) {went} wrong."},
+        {q:"When I (to come) {came} to the hospital, Alex (to leave) {had} already {left}."},
+        {q:"I (to feel) {felt} bad after I (to drink) {had drunk} a bottle of juice."},
+        {q:"A robber (to escape) {had} already {escaped} when police (to arrive) {arrived}."}
+      ]},
+    {id:"pp-ex3",title:"Past Perfect 3 · вопр/отриц",formula:"все формы",color:"#ff9f2e",
+      rule:"Past Perfect и Past Simple в вопросах и отрицаниях.",
+      items:[
+        {q:"(to tell) {Had} you {told} Helen that you (to lose) {had lost} her dog?"},
+        {q:"(to leave) {Had} your friend already {left} when you (to come in) {came in}?"},
+        {q:"(to join) {Had} she {joined} the team after the captain (to ask) {had asked} her?"},
+        {q:"After Lily (not to answer) {had not answered} the call, he (to go) {went} to her house."},
+        {q:"My car (not to start) {didn't start|did not start} because I (not to check) {had not checked} the engine."},
+        {q:"(to read) {Had} your boss {read} your plan before you (to order) {ordered} materials?"},
+        {q:"(to give) {Had} Norman {given} you hints before you (to begin) {began} the puzzle?"}
+      ]},
+    {id:"pp-ex4",title:"Past Perfect 4 · ошибки",formula:"привет",color:"#ff9f2e",mode:"click",
+      rule:"Отметь все слова с ошибками и нажми «Проверить».",
+      items:[
+        {q:"Harry wanted to invite her to the ball, but Victor [has|had] already invited her."},
+        {q:"When she [come|came] to the castle, her brother's wedding [is|had] already turned into battle."},
+        {q:"Sarah had heard the same words that Kyle had told her years ago and understood that she was safe."},
+        {q:"He explained who exactly on the train [committed|had committed] the crime."},
+        {q:"She felt sad after she [reads|had read] his letter."}
+      ]},
+    {id:"ppc-ex1",title:"Past Perf.Cont. 1 · утв",formula:"had been + V-ing",color:"#7a4de8",
+      rule:"Действие длилось до момента в прошлом. <b>had been + V-ing</b>. Без сокращений!",
+      items:[
+        {q:"I (to work) {had been working} for three hours before you called."},
+        {q:"She (to study) {had been studying} all night before the exam."},
+        {q:"We (to wait) {had been waiting} for a long time before the bus arrived."},
+        {q:"He (to live) {had been living} there for five years before moving."},
+        {q:"They (to talk) {had been talking} for hours before the meeting ended."},
+        {q:"Anna (to prepare) {had been preparing} the report before the boss came."},
+        {q:"Tom (to play) {had been playing} football before it started to rain."},
+        {q:"We (to discuss) {had been discussing} the problem before we found a solution."},
+        {q:"She (to work) {had been working} at that company for ten years before she quit."},
+        {q:"I (to think) {had been thinking} about that idea before you mentioned it."}
+      ]},
+    {id:"ppc-ex2",title:"Past Perf.Cont. 2 · отриц",formula:"had not been + V-ing",color:"#7a4de8",
+      rule:"Отрицание: <b>had not been + V-ing</b>. Без сокращений!",
+      items:[
+        {q:"I (not to sleep) {had not been sleeping} well before the trip."},
+        {q:"She (not to feel) {had not been feeling} well before the meeting."},
+        {q:"We (not to work) {had not been working} long before the break."},
+        {q:"He (not to study) {had not been studying} enough before the test."},
+        {q:"They (not to live) {had not been living} there long before they moved again."},
+        {q:"Anna (not to use) {had not been using} the program before that day."},
+        {q:"Tom (not to pay) {had not been paying} attention before the teacher spoke."},
+        {q:"We (not to talk) {had not been talking} about this issue before yesterday."},
+        {q:"She (not to practice) {had not been practicing} before the competition."},
+        {q:"They (not to wait) {had not been waiting} long before the train arrived."}
+      ]},
+    {id:"ppc-ex3",title:"Past Perf.Cont. 3 · вопр",formula:"Had+S+been+V-ing?",color:"#7a4de8",
+      rule:"Вопрос: <b>Had + подлежащее + been + V-ing?</b> Без сокращений!",
+      items:[
+        {q:"(to work) {Had} you {been working} long before he came?"},
+        {q:"(to study) {Had} she {been studying} before the exam started?"},
+        {q:"(to wait) {Had} they {been waiting} long before the bus arrived?"},
+        {q:"(to live) {Had} he {been living} there long before moving?"},
+        {q:"(to talk) {Had} you {been talking} before I entered the room?"},
+        {q:"(to prepare) {Had} Anna {been preparing} before the presentation?"},
+        {q:"(to play) {Had} Tom {been playing} before it got dark?"},
+        {q:"(to discuss) {Had} we {been discussing} this topic before?"},
+        {q:"(to work) {Had} she {been working} there long before she quit?"},
+        {q:"(to travel) {Had} they {been traveling|been travelling} before they settled down?"}
+      ]},
+    {id:"ppc-ex4",title:"Past Perf.Cont. 4 · микс",formula:"все формы",color:"#7a4de8",
+      rule:"Смешанные формы Past Perfect Continuous. Без сокращений!",
+      items:[
+        {q:"By the time I arrived, they (to wait) {had been waiting} for over an hour."},
+        {q:"I (not to sleep) {had not been sleeping} well before the exam."},
+        {q:"(to work) {Had} she {been working} long before she got promoted?"},
+        {q:"We (to drive) {had been driving} for three hours before we stopped."},
+        {q:"He (not to pay) {had not been paying} attention before the accident."},
+        {q:"(to argue) {Had} they {been arguing} before you arrived?"},
+        {q:"She (to practice) {had been practicing} piano before the concert."},
+        {q:"I (not to think) {had not been thinking} about the consequences."},
+        {q:"(to work) {Had} Tom {been working} there long before he quit?"},
+        {q:"They (to build) {had been building} the house for months before it was finished."}
+      ]}
+  ]
+},
+{
+  title:"Занятие 3 · Future Tenses",
+  topics:[
+    {id:"fs-ex1",title:"Future Simple 1 · утв/отриц",formula:"will / won't + V₁",color:"#2b52dd",
+      rule:"Утверждения: <b>will + V₁</b>. Отрицания: <b>won't (will not) + V₁</b>. Можно полную или сокращённую форму.",
+      items:[
+        {q:"I {won't change|will not change} my opinion."},
+        {q:"Alice {will show} you your new residence."},
+        {q:"David {won't bother|will not bother} you."},
+        {q:"She {will take care} of your dog."},
+        {q:"Alice and David {will be} at the meeting tomorrow."},
+        {q:"They {will miss} you."},
+        {q:"I {will come back}."},
+        {q:"Someone {will pay} for this!"},
+        {q:"I think, you {won't be|will not be} disappointed."}
+      ]},
+    {id:"fs-ex2",title:"Future Simple 2 · вопросы",formula:"Will + S + V₁?",color:"#2b52dd",
+      rule:"Вопрос: <b>Will + подлежащее + V₁?</b> Специальные: Wh- + will + S + V₁?",
+      items:[
+        {q:"{Will} you {marry} me?"},
+        {q:"{Will} your boss {approve} it?"},
+        {q:"{Will} she ever {see} her home again?"},
+        {q:"{Will} Tina and her brother {be} at the party?"},
+        {q:"What {will} Rita {ask} me to do?"},
+        {q:"Where {will} we {live}?"},
+        {q:"How many books {will} he {read} this summer?"},
+        {q:"How {will} I {know} it's the right place?"},
+        {q:"How long {will} it {take} to get my parcel?"}
+      ]},
+    {id:"fs-ex3",title:"Future Simple 3 · выбор",formula:"правильная форма",color:"#2b52dd",
+      rule:"Выбери правильную форму. После will — только V₁ без частиц!",
+      items:[
+        {q:"Я стану футболистом. → I {will become|'ll become} a football player."},
+        {q:"Она не придёт. → She {won't come|will not come}."},
+        {q:"Ты поможешь мне? → {Will} you {help} me?"},
+        {q:"Мы не опоздаем. → We {won't be|will not be} late."},
+        {q:"Он купит новую машину. → He {will buy|'ll buy} a new car."}
+      ]},
+    {id:"fs-ex4",title:"Future Simple 4 · ошибки",formula:"найди 5 ошибок!",color:"#2b52dd",
+      rule:"В тексте про Алекса 5 ошибок. Напиши правильную форму.",
+      items:[
+        {q:"Is he {going} to college?"},
+        {q:"He will {learn} to drive."},
+        {q:"...and {get} his license."},
+        {q:"He {will not|won't} fail."},
+        {q:"His father will {buy} him a car."}
+      ]},
+    {id:"fc-ex1",title:"Future Cont. 1 · форма",formula:"will be + V-ing",color:"#e8524a",
+      rule:"Действие будет длиться в момент в будущем. <b>will be + V-ing</b>. Отрицание: <b>will not be + V-ing</b>. Вопрос: <b>Will + S + be + V-ing?</b>",
+      items:[
+        {q:"Tomorrow at eight o'clock I {will be working} at the warehouse."},
+        {q:"This time next Tuesday Andrew {will be giving} his first lesson."},
+        {q:"They {will be dancing} all night."},
+        {q:"I {will not be sleeping|won't be sleeping} at midnight."},
+        {q:"{Will} you {be walking} at nine o'clock?"},
+        {q:"What {will} he {be doing} at this time tomorrow?"},
+        {q:"The players {will be practicing} on this field in an hour."}
+      ]},
+    {id:"fc-ex2",title:"Future Cont. 2 · vs Simple",formula:"когда какое?",color:"#e8524a",
+      rule:"Future Continuous — процесс в конкретный момент. Future Simple — факт / завершённое действие.",
+      items:[
+        {q:"They {will be doing} the same thing when we come here again."},
+        {q:"Robert {will explain} you the rules."},
+        {q:"Robert {will be explaining} him the rules all day."},
+        {q:"She {will send} me a parcel."},
+        {q:"She {will be sending} a parcel at six o'clock. You {will meet} her at the post office."}
+      ]},
+    {id:"fc-ex3",title:"Future Cont. 3 · выбор",formula:"перевод",color:"#e8524a",
+      rule:"Выбери правильный перевод. В конкретный момент = Future Continuous.",
+      items:[
+        {q:"Завтра в девять мы будем ждать их у дерева. → Tomorrow at nine, we {will be waiting} for them by that tree."},
+        {q:"Я буду спать в 11 вечера. → I {will be sleeping} at 11 p.m."},
+        {q:"Она будет готовить, когда ты придёшь. → She {will be cooking} when you arrive."},
+        {q:"Мы посмотрим фильм вечером. → We {will watch} a film in the evening."}
+      ]},
+    {id:"fc-ex4",title:"Future Cont. 4 · текст",formula:"заполни диалог",color:"#e8524a",
+      rule:"Заполни пробелы в диалоге, выбирая между Future Continuous и Future Simple.",
+      items:[
+        {q:"Your loyal men {will be waiting} for you with a boat."},
+        {q:"They {will bring} you to our allies."},
+        {q:"But what {will happen} to the city?"},
+        {q:"Our defence {will fall} shortly."},
+        {q:"The enemy {will be looting} the city all night."},
+        {q:"{Will} you {come} with me, sir Alfred?"},
+        {q:"No, I {will stay} here."},
+        {q:"I {will hold} them {off} until you are safe."},
+        {q:"I {will never forget} you."}
+      ]},
+    {id:"fp-ex1",title:"Future Perfect 1 · форма",formula:"will have + V₃",color:"#ff9f2e",
+      rule:"Действие завершится <b>К</b> моменту в будущем: <b>will have + V₃</b>. Подсказки: by tomorrow, by 8 p.m., by the time.",
+      items:[
+        {q:"By the time you finish school, you {will have read} a lot of books."},
+        {q:"I {will have finished} the letter by two o'clock."},
+        {q:"{Will} she {have visited} all the states by the time she leaves the USA?"},
+        {q:"John and Kathy {will have been} together for 15 years next winter."},
+        {q:"{Will} you {have repaired} the radio by the time we need it?"}
+      ]},
+    {id:"fp-ex2",title:"Future Perfect 2 · ошибки",formula:"исправь диалоги!",color:"#ff9f2e",
+      rule:"В диалогах ошибки. Напиши правильную форму.",
+      items:[
+        {q:"I {will be walking} with my dog at 8 o'clock."},
+        {q:"{Will} you {have finished} your homework by 9?"},
+        {q:"I {will have packed} all our stuff before you wake up."},
+        {q:"I {will order|will have ordered} both."},
+        {q:"I {will have painted} it by seven."}
+      ]},
+    {id:"fp-ex3",title:"Future Perfect 3 · выбор",formula:"перевод",color:"#ff9f2e",
+      rule:"Выбери правильную форму. Подвох: не всегда нужен Future Perfect!",
+      items:[
+        {q:"Я посмотрю все фильмы к твоему возвращению. → I {will have watched} all the movies by the time you come back."},
+        {q:"Ты должен мне помочь. → You {will have to help} me."},
+        {q:"Она закончит работу к пяти. → She {will have finished} work by five."},
+        {q:"Я позвоню тебе завтра. → I {will call} you tomorrow."}
+      ]},
+    {id:"fpc-ex1",title:"Fut. Perf. Cont. 1 · утв",formula:"will have been + V-ing",color:"#7a4de8",
+      rule:"Действие будет длиться К моменту в будущем. <b>will have been + V-ing</b>. Без сокращений!",
+      items:[
+        {q:"I {will have been working} here for five years by next month."},
+        {q:"She {will have been studying} for three hours by 8 p.m."},
+        {q:"We {will have been living} here for ten years in July."},
+        {q:"They {will have been waiting} for over an hour by the time you arrive."},
+        {q:"He {will have been working} on this project for six months next week."},
+        {q:"Anna {will have been preparing} for the exam for two weeks by tomorrow."},
+        {q:"Tom {will have been driving} for four hours by noon."},
+        {q:"We {will have been building} this house for a year by the end of the year."},
+        {q:"She {will have been teaching} at this school for five years in September."},
+        {q:"They {will have been rehearsing} for weeks by the time the show starts."}
+      ]},
+    {id:"fpc-ex2",title:"Fut. Perf. Cont. 2 · отриц",formula:"will not have been + V-ing",color:"#7a4de8",
+      rule:"Отрицание: <b>will not have been + V-ing</b>. Без сокращений!",
+      items:[
+        {q:"I {will not have been working} here for long by next month."},
+        {q:"She {will not have been studying} for very long by 6 p.m."},
+        {q:"We {will not have been living} here for many years in July."},
+        {q:"They {will not have been waiting} long by the time you call."},
+        {q:"He {will not have been working} on this task for long next week."},
+        {q:"Anna {will not have been preparing} for very long by tomorrow."},
+        {q:"Tom {will not have been driving} for many hours by noon."},
+        {q:"We {will not have been building} the house for long by the end of the month."},
+        {q:"She {will not have been teaching} here for many years in September."},
+        {q:"They {will not have been rehearsing} for long by the time the show begins."}
+      ]},
+    {id:"fpc-ex3",title:"Fut. Perf. Cont. 3 · вопр",formula:"Will+S+have been+V-ing?",color:"#7a4de8",
+      rule:"Вопрос: <b>Will + S + have been + V-ing?</b> Без сокращений!",
+      items:[
+        {q:"{Will} you {have been working} here for five years by next month?"},
+        {q:"{Will} she {have been studying} for three hours by 8 p.m.?"},
+        {q:"{Will} they {have been waiting} long by the time we arrive?"},
+        {q:"{Will} he {have been working} on this project for six months next week?"},
+        {q:"{Will} Anna {have been preparing} for two weeks by tomorrow?"},
+        {q:"{Will} Tom {have been driving} for four hours by noon?"},
+        {q:"{Will} we {have been building} the house for a year by December?"},
+        {q:"{Will} she {have been teaching} here for five years in September?"},
+        {q:"{Will} they {have been rehearsing} for weeks by the time the show starts?"},
+        {q:"{Will} you {have been living} here for ten years next year?"}
+      ]},
+    {id:"fpc-ex4",title:"Fut. Perf. Cont. 4 · микс",formula:"все формы",color:"#7a4de8",
+      rule:"Смешанные формы Future Perfect Continuous. Без сокращений!",
+      items:[
+        {q:"By 2026, I {will have been working} here for ten years."},
+        {q:"I {will not have been studying} for long by 6 p.m."},
+        {q:"{Will} she {have been living} here for five years by July?"},
+        {q:"They {will have been traveling|will have been travelling} for months by the time they return."},
+        {q:"He {will not have been working} here for long next week."},
+        {q:"{Will} we {have been building} this house for a year by December?"},
+        {q:"She {will have been teaching} here for five years in September."},
+        {q:"I {will not have been waiting} long by the time you arrive."},
+        {q:"{Will} Tom {have been driving} for four hours by noon?"},
+        {q:"They {will have been rehearsing} for weeks by the time the show begins."}
+      ]}
+  ]
+}
+];
+
+/* ============================ ЛОГИКА ============================ */
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const hintify=s=>esc(s).replace(/\(([^)]+)\)/g,'<span class="hint">($1)</span>');
+const norm=s=>s.toLowerCase().replace(/[''`´]/g,'').replace(/\s+/g,' ').trim();
+let current=null;
+
+const SFX = {
+  plane:new Audio('plane.mp3'), star:new Audio('star.mp3'), '67':new Audio('67.mp3'),
+  '1007':new Audio('1007.mp3'), poop:new Audio('poop.mp3'), win:new Audio('win.mp3'),
+  lose:new Audio('lose.mp3'), nosebonk:new Audio('nosebonk.mp3'), tap:new Audio('tap.mp3'),
+  delete:new Audio('delete.mp3'), move:new Audio('move.mp3'), tap_0:new Audio('tap_0.mp3'),
+  absolute_win:new Audio('absolute_win.mp3'), 'music-box':new Audio('music-box.mp3'),
+  game:new Audio('game.mp3'), jump:new Audio('jump.mp3')
+};
+Object.values(SFX).forEach(a=>{a.preload='auto';a.volume=.8;});
+const booVideo=$('#booVideo');
+booVideo.src='boo.mp4'; booVideo.preload='auto';
+
+function playSound(n){const a=SFX[n];if(!a)return;try{a.currentTime=0;a.play().catch(()=>{});}catch(e){}}
+function stopGameMusic(){const g=SFX.game;g.loop=false;g.pause();g.currentTime=0;}
+
+const holesEl=document.querySelector('.holes');
+window.addEventListener('scroll',()=>{holesEl.style.transform=`translateY(${-window.scrollY}px)`;},{passive:true});
+
+const peek=$('#peek'), mega=$('#mega'), megaPenis=$('#megaPenis');
+let peekUsed=false, megaReady=false, taps=0;
+
+function setPeek(show){
+  if(!show || peekUsed){ peek.hidden=true; return; }
+  peek.hidden=false;
+}
+peek.addEventListener('click',e=>{
+  e.preventDefault(); e.stopPropagation();
+  if(peekUsed) return;
+  peekUsed=true;
+  peek.hidden=true;
+  playSound('tap_0');
+  openMega();
+});
+function openMega(){
+  taps=0; megaReady=false;
+  mega.hidden=false;
+  mega.classList.remove('evap');
+  megaPenis.classList.remove('enter'); void megaPenis.offsetWidth;
+  megaPenis.classList.add('enter');
+  playSound('move');
+}
+megaPenis.addEventListener('animationend',e=>{
+  if(e.animationName==='megaEnter'){ megaReady=true; megaPenis.classList.remove('enter'); }
+});
+megaPenis.addEventListener('click',()=>{
+  if(mega.classList.contains('evap')) return;
+  if(!megaReady) return;
+  taps++;
+  playSound('tap');
+  megaPenis.classList.remove('tapped'); void megaPenis.offsetWidth; megaPenis.classList.add('tapped');
+  if(taps>=10){
+    playSound('delete');
+    mega.classList.add('evap');
+    setTimeout(()=>{mega.hidden=true;mega.classList.remove('evap');},750);
+  }
+});
+
+const sovaEyes=$('#sovaEyes'), eyesPair=$('#eyesPair'), scream=$('#scream');
+const EYE_STEPS=[
+  {x:16,y:16,s:.35},{x:84,y:24,s:.5},{x:50,y:34,s:.7},{x:18,y:46,s:.9},
+  {x:80,y:52,s:1.1},{x:44,y:58,s:1.4},{x:60,y:55,s:1.8},{x:50,y:52,s:2.6}
+];
+const HOLD=1000, GAP=300;
+
+function runEyesTimeline(done){
+  sovaEyes.hidden=false;
+  requestAnimationFrame(()=>sovaEyes.classList.add('on'));
+  let i=0;
+  (function step(){
+    if(i>=EYE_STEPS.length){
+      sovaEyes.classList.remove('on');
+      setTimeout(()=>{sovaEyes.hidden=true;done();},250);
+      return;
+    }
+    const st=EYE_STEPS[i];
+    eyesPair.style.left=st.x+'%';
+    eyesPair.style.top=st.y+'%';
+    eyesPair.style.transform=`translate(-50%,-50%) scale(${st.s})`;
+    eyesPair.style.opacity=1;
+    setTimeout(()=>{
+      eyesPair.style.opacity=0;
+      i++;
+      setTimeout(step,GAP);
+    },HOLD);
+  })();
+}
+
+function triggerFNAFEffect(onDone){
+  const mb=SFX['music-box'];
+  mb.currentTime=0; mb.play().catch(()=>{});
+  runEyesTimeline(()=>{
+    mb.pause();
+    showScream(onDone);
+  });
+}
+
+function showScream(onDone){
+  scream.hidden=false;
+  booVideo.currentTime=0; booVideo.play().catch(()=>{});
+  let finished=false;
+  const finish=()=>{ if(finished)return; finished=true; scream.hidden=true; if(onDone)onDone(); };
+  booVideo.onended=finish;
+  setTimeout(finish,9000);
+}
+
+/* ---------- игра ---------- */
+const gameEl=$('#game'), cv=$('#gameCanvas'), ctx=cv.getContext('2d');
+const gameScoreEl=$('#gameScore'), gameMsg=$('#gameMsg'), gameClose=$('#gameClose');
+const owlImg=new Image(); owlImg.src='sova.png';
+let G=null;
+const PS=4;
+
+function sizeCanvas(){ cv.width=innerWidth; cv.height=innerHeight; }
+window.addEventListener('resize',()=>{ if(G&&!gameEl.hidden) sizeCanvas(); });
+
+function newGame(){
+  sizeCanvas();
+  G={started:false,over:false,waitRestart:false,raf:0,frame:0,
+     owl:{x:Math.max(90,cv.width*0.28),y:cv.height/2,vy:0,r:28},
+     obs:[],passed:0,spawn:80};
+  gameScoreEl.textContent='0';
+  gameMsg.hidden=false;
+  gameMsg.innerHTML='тыкни чтобы лететь';
+}
+function startGame(){
+  gameEl.hidden=false;
+  newGame();
+  const g=SFX.game; g.loop=true; g.currentTime=0; g.play().catch(()=>{});
+  cancelAnimationFrame(G.raf);
+  loop();
+}
+function closeGame(){
+  if(G){G.over=true;cancelAnimationFrame(G.raf);}
+  stopGameMusic();
+  gameEl.hidden=true;
+}
+function endGame(screamFirst){
+  if(!G||G.over)return;
+  G.over=true;
+  cancelAnimationFrame(G.raf);
+  stopGameMusic();
+  if(screamFirst){
+    showScream(()=>{ showGameOver(); });
+  } else {
+    playSound('lose');
+    showGameOver();
+  }
+}
+function showGameOver(){
+  gameMsg.hidden=false;
+  gameMsg.innerHTML=`game over<br>счет: ${G.passed}<br><span class="small">тыкни чтобы заново</span>`;
+  G.waitRestart=true;
+}
+function flap(){
+  if(!G.started){ G.started=true; gameMsg.hidden=true; }
+  G.owl.vy=-8.5;
+  playSound('jump');
+}
+
+gameEl.addEventListener('pointerdown',e=>{
+  if(e.target.closest('#gameClose'))return;
+  if(G.over){
+    if(G.waitRestart){
+      G.waitRestart=false;
+      newGame();
+      const g=SFX.game; g.loop=true; g.currentTime=0; g.play().catch(()=>{});
+      cancelAnimationFrame(G.raf); loop();
+    }
+    return;
+  }
+  flap();
+});
+window.addEventListener('keydown',e=>{
+  if(gameEl.hidden)return;
+  if(e.code==='Space'||e.code==='ArrowUp'){
+    e.preventDefault();
+    if(!G.over) flap();
+  }
+});
+gameClose.addEventListener('click',e=>{e.stopPropagation();closeGame();});
+$('#gameSticker').addEventListener('click',e=>{e.stopPropagation();startGame();});
+
+/* ---------- пиксельный пенис БЕЗ ДЫРОК ---------- */
+function drawPixelPenis(x,y,w,h,flip){
+  if(h<50) return;
+  const T=PS;
+  const pink='#ff8fb2', dark='#e06c9f', light='#ffd9ea', out='#241531';
+  // размеры головы и яиц зависят ТОЛЬКО от ширины w, а не от высоты h
+  const headH=Math.max(20,Math.min(w*0.85,h*0.4));
+  const ballD=Math.min(w*0.42,h*0.3);
+  const sx=x+w*0.22, sw=w*0.56;
+  const R=(rx,ry,rw,rh,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.floor(rx/T)*T,Math.floor(ry/T)*T,Math.ceil(rw/T)*T,Math.ceil(rh/T)*T);};
+  const ball=(bx,by)=>{
+    R(bx,by,ballD,ballD,out);
+    R(bx+T,by+T,ballD-2*T,ballD-2*T,pink);
+    R(bx+T*2,by+T*2,Math.max(T,ballD*0.3),Math.max(T,ballD*0.25),dark);
+  };
+
+  if(!flip){
+    // НИЖНИЙ: голова сверху (у щели), ствол вниз, яйца в самом низу
+    const headTop=y;
+    const shaftTop=y+headH-T;
+    // ствол (заполняет всё до низа, без дырок)
+    R(sx-T,shaftTop,sw+2*T,h-(headH-T),out);
+    R(sx,shaftTop+T,sw,h-(headH-T)-T,pink);
+    R(sx+T,shaftTop+T,T,Math.max(T,h-(headH-T)-2*T),light);
+    // голова
+    R(x,headTop,w,headH,out);
+    R(x+T,headTop+T,w-2*T,headH-2*T,pink);
+    R(x+T*2,headTop+T,T*2,Math.max(T,headH*0.35),light);
+    // яйца внизу
+    const by=y+h-ballD*0.7;
+    ball(x+w*0.02,by);
+    ball(x+w*0.56,by);
+  } else {
+    // ВЕРХНИЙ: яйца сверху, ствол вниз, голова снизу (у щели)
+    const headTop=y+h-headH;
+    const shaftTop=y+ballD*0.5;
+    // яйца сверху
+    ball(x+w*0.02,y);
+    ball(x+w*0.56,y);
+    // ствол (от яиц до головы, без дырок)
+    R(sx-T,shaftTop,sw+2*T,(headTop+T)-shaftTop,out);
+    R(sx,shaftTop+T,sw,Math.max(T,(headTop+T)-shaftTop-2*T),pink);
+    R(sx+T,shaftTop+T,T,Math.max(T,(headTop+T)-shaftTop-2*T),light);
+    // голова снизу
+    R(x,headTop,w,headH,out);
+    R(x+T,headTop+T,w-2*T,headH-2*T,pink);
+    R(x+T*2,headTop+T,T*2,Math.max(T,headH*0.35),light);
+  }
+}
+
+function drawTop(x,w,endY){
+  if(endY<10)return;
+  drawPixelPenis(x,0,w,endY,true);
+}
+function drawBottom(x,w,startY,H){
+  const h=H-startY;
+  if(h<10)return;
+  drawPixelPenis(x,startY,w,h,false);
+}
+
+function drawTorch(x,y,frame){
+  const torchColor='#8b4513';
+  const flameColors=['#ff6b35','#ffa500','#ffd23f','#ffff00'];
+  const grad=ctx.createRadialGradient(x+6,y-10,8,x+6,y-10,120);
+  grad.addColorStop(0,'rgba(255,165,0,0.4)');
+  grad.addColorStop(0.5,'rgba(255,100,50,0.2)');
+  grad.addColorStop(1,'rgba(255,50,20,0)');
+  ctx.fillStyle=grad;
+  ctx.fillRect(x-114,y-130,240,240);
+  px2(x,y,12,40,torchColor);
+  px2(x+4,y+4,4,32,'#654321');
+  const flicker=Math.sin(frame*0.3)*6;
+  const flameY=y-24+flicker;
+  px2(x+2,flameY,8,12,flameColors[0]);
+  px2(x+4,flameY-6,4,10,flameColors[1]);
+  px2(x+2,flameY+4,8,6,flameColors[2]);
+  px2(x+4,flameY-10,4,6,flameColors[3]);
+}
+function px2(rx,ry,rw,rh,color){
+  ctx.fillStyle=color;
+  ctx.fillRect(Math.floor(rx/PS)*PS,Math.floor(ry/PS)*PS,Math.ceil(rw/PS)*PS,Math.ceil(rh/PS)*PS);
+}
+
+function drawBG(W,H,frame){
+  ctx.fillStyle='#3d2817';
+  ctx.fillRect(0,0,W,H);
+  const stoneColors=['#5d4037','#4e342e','#3e2723'];
+  for(let y=0;y<H;y+=40){
+    for(let x=0;x<W;x+=60){
+      const color=stoneColors[(x/60+y/40)%3|0];
+      px2(x,y,60,40,color);
+      ctx.strokeStyle='#2d1810';
+      ctx.lineWidth=2;
+      ctx.strokeRect(x,y,60,40);
+    }
+  }
+  const floorY=H-60;
+  px2(0,floorY,W,60,'#2d1810');
+  for(let x=0;x<W;x+=40){
+    px2(x,floorY,40,4,'#1a0f08');
+    px2(x,floorY+56,40,4,'#1a0f08');
+  }
+  const torchSpacing=200;
+  for(let x=torchSpacing;x<W;x+=torchSpacing){
+    drawTorch(x,H*0.3,frame);
+  }
+}
+
+function drawOwl(){
+  const o=G.owl;
+  ctx.save();
+  ctx.translate(o.x,o.y);
+  const angle=Math.max(-0.5,Math.min(0.9,o.vy*0.05));
+  ctx.rotate(angle);
+  ctx.beginPath();
+  ctx.arc(0,0,o.r,0,Math.PI*2);
+  ctx.clip();
+  if(owlImg.complete&&owlImg.naturalWidth>0){
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(owlImg,-o.r,-o.r,o.r*2,o.r*2);
+  } else {
+    ctx.fillStyle='#ffd23f';
+    ctx.fillRect(-o.r,-o.r,o.r*2,o.r*2);
+  }
+  ctx.restore();
+  ctx.strokeStyle='#fff';
+  ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.arc(o.x,o.y,o.r+1,0,Math.PI*2);
+  ctx.stroke();
+}
+
+function loop(){
+  if(!G||G.over)return;
+  G.raf=requestAnimationFrame(loop);
+  G.frame++;
+  const W=cv.width,H=cv.height,ow=G.owl;
+  const speed=3, owW=72;
+
+  if(G.started){
+    ow.vy+=0.45; ow.y+=ow.vy;
+
+    G.spawn--;
+    if(G.spawn<=0){
+      const gap=Math.max(180,Math.min(240,H*0.32));
+      const c=120+Math.random()*Math.max(60,(H-260));
+      G.obs.push({x:W+60,gapTop:c-gap/2,gapBottom:c+gap/2,passed:false});
+      G.spawn=115;
+    }
+    G.obs.forEach(o=>o.x-=speed);
+    G.obs=G.obs.filter(o=>o.x>-140);
+
+    for(const o of G.obs){
+      if(!o.passed && o.x+owW < ow.x-ow.r){
+        o.passed=true; G.passed++;
+        gameScoreEl.textContent=G.passed;
+        if(G.passed>=5){ draw(W,H); endGame(true); return; }
+        playSound('tap');
+      }
+      if(ow.x+ow.r*0.8 > o.x+owW*0.15 && ow.x-ow.r*0.8 < o.x+owW*0.85){
+        if(ow.y-ow.r*0.8 < o.gapTop || ow.y+ow.r*0.8 > o.gapBottom){ draw(W,H); endGame(false); return; }
+      }
+    }
+    if(ow.y+ow.r > H-60){ ow.y=H-60-ow.r; draw(W,H); endGame(false); return; }
+    if(ow.y-ow.r < 0){ ow.y=ow.r; ow.vy=0; }
+  }
+  draw(W,H);
+}
+function draw(W,H){
+  drawBG(W,H,G.frame);
+  for(const o of G.obs){
+    drawTop(o.x,72,o.gapTop);
+    drawBottom(o.x,72,o.gapBottom,H);
+  }
+  drawOwl();
+}
+
+/* ---------- остальная логика ---------- */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo(0,0);}
+const getProgress=()=>{try{return JSON.parse(localStorage.getItem('engtr')||'{}')}catch(e){return{}}};
+function setProgress(key,best,total){try{const p=getProgress();if(!p[key]||best>p[key].best)p[key]={best,total};localStorage.setItem('engtr',JSON.stringify(p));}catch(e){}}
+
+function confetti(el){
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const colors=['#2b52dd','#e8524a','#ffd23f','#2fa36b','#ff8fb2','#7a4de8'];
+  for(let i=0;i<44;i++){const p=document.createElement('i');p.className='cf';p.style.background=colors[i%colors.length];
+  p.style.left=cx+'px';p.style.top=cy+'px';document.body.appendChild(p);
+  const a=Math.random()*Math.PI*2,dist=90+Math.random()*230,dx=Math.cos(a)*dist,dy=Math.sin(a)*dist-70;
+  p.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},
+  {transform:`translate(${dx}px,${dy+280}px) rotate(${Math.random()*720-360}deg)`,opacity:0}],
+  {duration:900+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove();}
+}
+function renderHome(){
+  setPeek(false);
+  const box=$('#lesson-buttons');box.innerHTML='';
+  LESSONS.forEach((L,i)=>{const total=L.topics.reduce((s,t)=>s+t.items.length,0);
+  const b=document.createElement('button');b.className='lesson-btn';b.dataset.go=`#/lesson/${i+1}`;
+  b.innerHTML=`<span class="lb-top">занятие</span><span class="lb-num">№ ${i+1}</span><span class="lb-sub">${L.topics.length} тем · ${total} заданий →</span>`;
+  box.appendChild(b);});
+}
+function renderLesson(li){
+  setPeek(false);
+  const L=LESSONS[li];$('#lesson-title').textContent=L.title;
+  const grid=$('#topic-grid');grid.innerHTML='';const prog=getProgress();let done=0;
+  L.topics.forEach((t,i)=>{const key=`l${li+1}-${t.id}`;
+  const finished=prog[key]&&prog[key].best>=prog[key].total;if(finished)done++;
+  const b=document.createElement('button');b.className='topic-card';b.style.setProperty('--tc',t.color);
+  b.dataset.go=`#/lesson/${li+1}/${t.id}`;
+  b.innerHTML=`<span class="tc-num">${i+1}</span><span class="tc-title">${esc(t.title)}</span>
+  <span class="tc-formula">${esc(t.formula)}</span><span class="tc-count">${t.items.length} заданий</span>`+
+  (finished?`<span class="tc-done">✓</span>`:'');grid.appendChild(b);});
+  $('#lp-fill').style.width=(done/L.topics.length*100)+'%';
+  $('#lp-text').textContent=`решено ${done} / ${L.topics.length} тем`;
+  if(done===L.topics.length){ playSound('absolute_win'); }
+  show('#screen-lesson');
+}
+
+function buildClickPara(item){
+  const p=document.createElement('p');p.className='click-para';
+  const errors=[];
+  const prepared=item.q.replace(/\[([^|\]]+)(?:\|([^\]]+))?\]/g,(m,err,fix)=>{
+    errors.push({err:err.trim(),fix:(fix||'').trim()});
+    return '\u0001'+(errors.length-1)+'\u0001';
+  });
+  const frag=document.createDocumentFragment();
+  prepared.split(/\s+/).filter(Boolean).forEach(tok=>{
+    const m=tok.match(/^([^\u0001]*)\u0001(\d+)\u0001([^\u0001]*)$/);
+    if(m){
+      if(m[1])frag.appendChild(document.createTextNode(m[1]));
+      const e=errors[+m[2]];
+      const s=document.createElement('span');s.className='w';s.textContent=e.err;
+      s.dataset.error='1'; if(e.fix)s.dataset.fix=e.fix;
+      frag.appendChild(s);
+      if(m[3])frag.appendChild(document.createTextNode(m[3]));
+    } else {
+      const s=document.createElement('span');s.className='w';s.textContent=tok;s.dataset.error='0';
+      frag.appendChild(s);
+    }
+    frag.appendChild(document.createTextNode(' '));
+  });
+  p.appendChild(frag);
+  return p;
+}
+
+function renderTopic(li,topic){
+  current={li,topic,answers:[]};
+  setPeek(li===1 && topic.id==='tobe-past');
+  $('#topic-back').dataset.go=`#/lesson/${li+1}`;
+  $('#topic-title').textContent=topic.title;
+  $('#topic-formula').textContent=topic.formula;
+  $('#topic-rule').innerHTML=topic.rule;
+  const box=$('#items');box.innerHTML='';
+
+  if(topic.mode==='click'){
+    topic.items.forEach(item=>box.appendChild(buildClickPara(item)));
+  } else if(topic.mode==='text'){
+    topic.items.forEach(item=>{
+      const p=document.createElement('p');p.className='text-para';
+      const parts=item.q.split(/\{([^}]*)\}/);let html='';
+      parts.forEach((part,i)=>{
+        if(i%2===0){html+=hintify(part);}
+        else{const variants=part.split('|');const idx=current.answers.push(variants)-1;
+        const len=Math.min(Math.max(...variants.map(v=>v.length))+2,24);
+        html+=`<input class="gap" data-a="${idx}" style="width:${len}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="пропуск">`;}
+      });
+      p.innerHTML=html;box.appendChild(p);
+    });
+  } else {
+    topic.items.forEach((item,n)=>{
+      const row=document.createElement('div');row.className='item';
+      const parts=item.q.split(/\{([^}]*)\}/);
+      let html=`<span class="item-num">${n+1}</span><p class="item-text">`;
+      parts.forEach((part,i)=>{if(i%2===0){html+=hintify(part);}
+      else{const variants=part.split('|');const idx=current.answers.push(variants)-1;
+      const len=Math.min(Math.max(...variants.map(v=>v.length))+2,24);
+      html+=`<input class="gap" data-a="${idx}" style="width:${len}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="пропуск ${n+1}">`;}});
+      row.innerHTML=html+'</p>';box.appendChild(row);
+    });
+  }
+  $('#result-banner').hidden=true;$('#score-chip').hidden=true;
+  show('#screen-topic');
+  setTimeout(()=>{const f=box.querySelector('.gap');if(f)f.focus({preventScroll:true});},350);
+}
+
+function finishCheck(ok,total){
+  const key=`l${current.li+1}-${current.topic.id}`;
+  setProgress(key,ok,total);
+  const chip=$('#score-chip');chip.hidden=false;chip.textContent=`верно: ${ok} / ${total}`;
+  const b=$('#result-banner');b.hidden=false;b.classList.remove('win','mid','low');
+  const isPc5=(current.li===1&&current.topic.id==='pc-ex5');
+  if(ok===total){
+    b.classList.add('win');b.textContent=`${ok} из ${total}! умный человек в очках скачать обои`;
+    confetti(b);
+    if(isPc5){ triggerFNAFEffect(()=>{b.textContent='ыыыыы';}); }
+    else{ playSound('win'); }
+  } else if(ok>=Math.ceil(total*.7)){
+    b.classList.add('mid');b.textContent=`${ok} из ${total}. умный человек в очках лыжник`;
+    playSound('lose');
+  } else {
+    b.classList.add('low');b.textContent=`${ok} из ${total}. не умный человек в очках`;
+    playSound('lose');
+  }
+}
+
+function checkClick(){
+  const box=$('#items');
+  box.querySelectorAll('.reveal').forEach(r=>r.remove());
+  const ws=[...box.querySelectorAll('.w')];
+  const total=ws.filter(w=>w.dataset.error==='1').length;
+  let ok=0, wrongSel=0;
+  ws.forEach(w=>{
+    const sel=w.classList.contains('sel');
+    w.classList.remove('ok','bad');
+    if(w.dataset.error==='1'){
+      if(sel){ ok++; w.classList.add('ok'); }
+      else{
+        w.classList.add('bad');
+        if(w.dataset.fix){
+          const rv=document.createElement('span');rv.className='reveal';
+          rv.textContent='→ '+w.dataset.fix; w.after(rv);
+        }
+      }
+    } else if(sel){ wrongSel++; w.classList.add('bad'); }
+  });
+  if(wrongSel>0) ok=Math.min(ok,Math.max(total-1,0));
+  finishCheck(ok,total);
+}
+
+function checkAll(){
+  if(!current)return;
+  if(current.topic.mode==='click'){ checkClick(); return; }
+  const box=$('#items');
+  box.querySelectorAll('.reveal').forEach(r=>r.remove());
+  const gaps=[...box.querySelectorAll('.gap')];let ok=0;
+  gaps.forEach(inp=>{const val=norm(inp.value);
+  const good=current.answers[+inp.dataset.a].some(a=>norm(a)===val&&val!=='');
+  inp.classList.toggle('ok',good);inp.classList.toggle('bad',!good);
+  if(good)ok++;else{const rv=document.createElement('span');rv.className='reveal';
+  rv.textContent='→ '+current.answers[+inp.dataset.a][0];inp.after(rv);}});
+  finishCheck(ok,gaps.length);
+}
+
+function resetTopic(){
+  const box=$('#items');
+  box.querySelectorAll('.gap').forEach(i=>{i.value='';i.classList.remove('ok','bad');});
+  box.querySelectorAll('.w').forEach(w=>w.classList.remove('sel','ok','bad'));
+  box.querySelectorAll('.reveal').forEach(r=>r.remove());
+  $('#result-banner').hidden=true;$('#score-chip').hidden=true;
+  const f=box.querySelector('.gap');if(f)f.focus({preventScroll:true});
+}
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('.logo-owl')){e.preventDefault();e.stopPropagation();playSound('nosebonk');return;}
+  if(e.target.closest('.logo-sub')){e.preventDefault();e.stopPropagation();playSound('1007');return;}
+  const doodle=e.target.closest('.doodles span');
+  if(doodle){playSound(doodle.dataset.sfx);return;}
+  if(e.target.closest('.footer-text')){playSound('poop');return;}
+  const g=e.target.closest('[data-go]');
+  if(g)location.hash=g.dataset.go;
+});
+$('#check-btn').addEventListener('click',checkAll);
+$('#reset-btn').addEventListener('click',resetTopic);
+$('#items').addEventListener('click',e=>{
+  const w=e.target.closest('.w');
+  if(!w)return;
+  w.classList.toggle('sel');
+  w.classList.remove('ok','bad');
+  const nx=w.nextElementSibling;
+  if(nx&&nx.classList.contains('reveal'))nx.remove();
+});
+$('#items').addEventListener('input',e=>{if(e.target.classList.contains('gap')){
+  e.target.classList.remove('ok','bad');const nx=e.target.nextElementSibling;
+  if(nx&&nx.classList.contains('reveal'))nx.remove();}});
+$('#items').addEventListener('keydown',e=>{if(e.key!=='Enter')return;
+  const gaps=[...$('#items').querySelectorAll('.gap')];const i=gaps.indexOf(document.activeElement);
+  if(i>-1&&i<gaps.length-1){e.preventDefault();gaps[i+1].focus();}});
+
+function route(){
+  const m=(location.hash||'').match(/^#\/lesson\/(\d+)(?:\/([a-z0-9-]+))?/i);
+  if(!m){renderHome();show('#screen-home');return;}
+  const li=+m[1]-1;if(!LESSONS[li]){renderHome();show('#screen-home');return;}
+  if(!m[2]){renderLesson(li);return;}
+  const t=LESSONS[li].topics.find(t=>t.id===m[2]);
+  t?renderTopic(li,t):renderLesson(li);
+}
+window.addEventListener('hashchange',route);
+renderHome();route();
+</script>
+</body>
+</html>
