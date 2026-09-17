@@ -168,6 +168,11 @@ footer{position:relative;z-index:2;text-align:center;padding:26px;font-family:'C
 .gm-title{font-size:1.2rem;color:#ffd23f}
 .gm-btn{font-family:'Press Start 2P',monospace;font-size:.9rem;color:#fff;background:#5d4037;border:4px solid #ffd23f;padding:16px 28px;cursor:pointer;box-shadow:6px 6px 0 #000;min-width:260px;transition:.15s}
 .gm-btn:hover{background:#7a5230;transform:translate(-2px,-2px)}
+.match-defs{background:#fff;border:2px solid var(--ink);padding:16px 20px;box-shadow:4px 5px 0 rgba(34,48,77,.3);margin-bottom:26px;max-width:780px}
+.match-def{padding:7px 0;border-bottom:1px dashed rgba(34,48,77,.15);font-weight:600;line-height:1.5}
+.match-def:last-child{border-bottom:none}
+.match-def b{color:var(--red);margin-right:8px;font-family:'Unbounded';font-size:.9rem}
+.match-word{font-family:'Unbounded';font-weight:700;color:var(--blue);font-size:1.2rem}
 @media (max-width:600px){.item-text,.text-para,.click-para{font-size:1.02rem}.topic-grid{gap:24px 14px}#lesson-buttons{gap:28px 14px}.lesson-btn{padding:18px 24px 16px}.logo-owl{width:56px;height:56px}.sticky-m{margin:6px 5px 10px 0;font-size:1.2rem}}
 </style>
 </head>
@@ -267,10 +272,8 @@ footer{position:relative;z-index:2;text-align:center;padding:26px;font-family:'C
   <button class="game-close" id="gameClose">✕</button>
 </div>
 
-<!-- 1. Данные уроков -->
 <script src="lessons.js"></script>
 
-<!-- 2. Утилиты и общие функции -->
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -336,12 +339,11 @@ function confetti(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=
 <script src="games.js"></script>
 
 <script>
-function renderHome(){setPeek(false);const box=$('#lesson-buttons');box.innerHTML='';LESSONS.forEach((L,i)=>{const total=L.topics.reduce((s,t)=>s+t.items.length,0);const b=document.createElement('button');b.className='lesson-btn';b.dataset.go=`#/lesson/${i+1}`;b.innerHTML=`<span class="lb-top">занятие</span><span class="lb-num">№ ${i+1}</span><span class="lb-sub">${L.topics.length} тем · ${total} заданий →</span>`;box.appendChild(b);});}
-function renderLesson(li){setPeek(false);const L=LESSONS[li];$('#lesson-title').textContent=L.title;const grid=$('#topic-grid');grid.innerHTML='';const prog=getProgress();let done=0;L.topics.forEach((t,i)=>{const key=`l${li+1}-${t.id}`;const finished=prog[key]&&prog[key].best>=prog[key].total;if(finished)done++;const b=document.createElement('button');b.className='topic-card';b.style.setProperty('--tc',t.color);b.dataset.go=`#/lesson/${li+1}/${t.id}`;b.innerHTML=`<span class="tc-num">${i+1}</span><span class="tc-title">${esc(t.title)}</span><span class="tc-formula">${esc(t.formula)}</span><span class="tc-count">${t.items.length} заданий</span>`+(finished?`<span class="tc-done">✓</span>`:'');grid.appendChild(b);});$('#lp-fill').style.width=(done/L.topics.length*100)+'%';$('#lp-text').textContent=`решено ${done} / ${L.topics.length} тем`;if(done===L.topics.length){playSound('absolute_win');}show('#screen-lesson');}
+function renderHome(){setPeek(false);const box=$('#lesson-buttons');box.innerHTML='';LESSONS.forEach((L,i)=>{const total=L.topics.reduce((s,t)=>s+(t.pairs?t.pairs.length:t.items.length),0);const b=document.createElement('button');b.className='lesson-btn';b.dataset.go=`#/lesson/${i+1}`;b.innerHTML=`<span class="lb-top">занятие</span><span class="lb-num">№ ${i+1}</span><span class="lb-sub">${L.topics.length} тем · ${total} заданий →</span>`;box.appendChild(b);});}
+function renderLesson(li){setPeek(false);const L=LESSONS[li];$('#lesson-title').textContent=L.title;const grid=$('#topic-grid');grid.innerHTML='';const prog=getProgress();let done=0;L.topics.forEach((t,i)=>{const key=`l${li+1}-${t.id}`;const finished=prog[key]&&prog[key].best>=prog[key].total;if(finished)done++;const count=t.pairs?t.pairs.length:t.items.length;const b=document.createElement('button');b.className='topic-card';b.style.setProperty('--tc',t.color);b.dataset.go=`#/lesson/${li+1}/${t.id}`;b.innerHTML=`<span class="tc-num">${i+1}</span><span class="tc-title">${esc(t.title)}</span><span class="tc-formula">${esc(t.formula)}</span><span class="tc-count">${count} заданий</span>`+(finished?`<span class="tc-done">✓</span>`:'');grid.appendChild(b);});$('#lp-fill').style.width=(done/L.topics.length*100)+'%';$('#lp-text').textContent=`решено ${done} / ${L.topics.length} тем`;if(done===L.topics.length){playSound('absolute_win');}show('#screen-lesson');}
 function buildClickPara(item){const p=document.createElement('p');p.className='click-para';const errors=[];const prepared=item.q.replace(/\[([^|\]]+)(?:\|([^\]]+))?\]/g,(m,err,fix)=>{errors.push({err:err.trim(),fix:(fix||'').trim()});return '\u0001'+(errors.length-1)+'\u0001';});const frag=document.createDocumentFragment();prepared.split(/\s+/).filter(Boolean).forEach(tok=>{const m=tok.match(/^([^\u0001]*)\u0001(\d+)\u0001([^\u0001]*)$/);if(m){if(m[1])frag.appendChild(document.createTextNode(m[1]));const e=errors[+m[2]];const s=document.createElement('span');s.className='w';s.textContent=e.err;s.dataset.error='1';if(e.fix)s.dataset.fix=e.fix;frag.appendChild(s);if(m[3])frag.appendChild(document.createTextNode(m[3]));}else{const s=document.createElement('span');s.className='w';s.textContent=tok;s.dataset.error='0';frag.appendChild(s);}frag.appendChild(document.createTextNode(' '));});p.appendChild(frag);return p;}
 
 function renderTopic(li,topic){
-  // Удаляем KFC оверлей, если остался от прошлого визита
   const oldFull=document.getElementById('kfc-full');
   if(oldFull)oldFull.remove();
 
@@ -366,7 +368,6 @@ function renderTopic(li,topic){
     const wingsRow=document.createElement('div');
     wingsRow.style.cssText='position:absolute;top:-46px;left:0;right:0;display:flex;justify-content:center;gap:2px;align-items:flex-end;';
 
-    // Оверлей живёт в <body>, выше всего (z-index 9999)
     const full=document.createElement('div');
     full.id='kfc-full';
     full.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:20px;';
@@ -421,6 +422,25 @@ function renderTopic(li,topic){
     bucket.appendChild(wingsRow);bucket.appendChild(bimg);
     wrap.appendChild(hint);wrap.appendChild(bucket);
     box.appendChild(wrap);
+  }
+  else if(topic.mode==='match'){
+    const defs=topic.pairs.map(p=>p.def);
+    const order=defs.map((d,i)=>i);
+    for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=order[i];order[i]=order[j];order[j]=t;}
+    const numFor={};order.forEach((orig,k)=>{numFor[orig]=k+1;});
+    const defBox=document.createElement('div');defBox.className='match-defs';
+    order.forEach((orig,k)=>{
+      const line=document.createElement('div');line.className='match-def';
+      line.innerHTML='<b>'+(k+1)+'.</b> '+esc(defs[orig]);
+      defBox.appendChild(line);
+    });
+    box.appendChild(defBox);
+    topic.pairs.forEach((p,i)=>{
+      const row=document.createElement('div');row.className='item';
+      const idx=current.answers.push([String(numFor[i])])-1;
+      row.innerHTML='<span class="item-num">'+(i+1)+'</span><p class="item-text"><span class="match-word">'+esc(p.word)+'</span> → <input class="gap" data-a="'+idx+'" style="width:4ch" autocomplete="off" inputmode="numeric" aria-label="номер определения"></p>';
+      box.appendChild(row);
+    });
   }
   else if(topic.mode==='text'){topic.items.forEach(item=>{const p=document.createElement('p');p.className='text-para';const parts=item.q.split(/\{([^}]*)\}/);let html='';parts.forEach((part,i)=>{if(i%2===0){html+=hintify(part);}else{const variants=part.split('|');const idx=current.answers.push(variants)-1;const len=Math.min(Math.max(...variants.map(v=>v.length))+2,24);html+=`<input class="gap" data-a="${idx}" style="width:${len}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="пропуск">`;}});p.innerHTML=html;box.appendChild(p);});}
   else{topic.items.forEach((item,n)=>{const row=document.createElement('div');row.className='item';const parts=item.q.split(/\{([^}]*)\}/);let html=`<span class="item-num">${n+1}</span><p class="item-text">`;parts.forEach((part,i)=>{if(i%2===0){html+=hintify(part);}else{const variants=part.split('|');const idx=current.answers.push(variants)-1;const len=Math.min(Math.max(...variants.map(v=>v.length))+2,24);html+=`<input class="gap" data-a="${idx}" style="width:${len}ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="пропуск ${n+1}">`;}});row.innerHTML=html+'</p>';box.appendChild(row);});}

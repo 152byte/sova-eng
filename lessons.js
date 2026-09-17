@@ -236,7 +236,61 @@ const LESSONS=[
         {q:"What will you do if the weather is nice this weekend? (First Conditional)"},
         {q:"If you had studied harder last year, what would you have changed? (Third Conditional)"},
         {q:"If you were the teacher for a day, what would you change? (Second Conditional)"}
-      ]},
+      ]}
+  ]
+},
+{
+  title:"Занятие 5 · Advanced Confusing Words",
+  topics:[
+    {id:"cw-big-match",title:"ееееебанись",formula:"введи номер",color:"#e0217a",mode:"match",
+      rule:"Сопоставь сложные слова с их определениями. Введи <b>номер</b> определения напротив каждого слова.",
+      pairs:[
+        {word:"lay",def:"to put something down (requires an object: lay the book on the table)"},
+        {word:"lie",def:"to recline or be in a horizontal position (no object: lie down)"},
+        {word:"rise",def:"to go up by itself (no object: the sun rises)"},
+        {word:"raise",def:"to lift something up (requires an object: raise your hand)"},
+        {word:"complement",def:"to complete or enhance something (the wine complements the meal)"},
+        {word:"compliment",def:"to praise or say something nice about someone"},
+        {word:"principal",def:"main, most important / head of a school"},
+        {word:"principle",def:"a fundamental rule, belief, or moral standard"},
+        {word:"stationary",def:"not moving, fixed in one place"},
+        {word:"stationery",def:"writing materials (paper, envelopes, pens)"},
+        {word:"assure",def:"to tell someone confidently that something is true (remove doubt)"},
+        {word:"ensure",def:"to make certain that something will happen"},
+        {word:"insure",def:"to protect financially with an insurance policy"},
+        {word:"disinterested",def:"impartial, unbiased, having no personal stake"},
+        {word:"uninterested",def:"bored, not interested in something"},
+        {word:"imply",def:"to suggest something indirectly (the speaker implies)"},
+        {word:"infer",def:"to deduce or conclude from evidence (the listener infers)"},
+        {word:"farther",def:"physical distance (farther down the road)"},
+        {word:"further",def:"additional, more (further information, further discussion)"},
+        {word:"lose",def:"to no longer have something (lose your keys, lose a game)"},
+        {word:"loose",def:"not tight, not firmly fixed (a loose button, loose clothing)"},
+        {word:"precedent",def:"an earlier event used as an example or guide"},
+        {word:"preceding",def:"coming before in time or order (the preceding chapter)"},
+        {word:"eminent",def:"famous, respected, distinguished (an eminent scientist)"},
+        {word:"imminent",def:"about to happen very soon (danger is imminent)"},
+        {word:"persecute",def:"to harass or treat someone cruelly, especially for their beliefs"},
+        {word:"prosecute",def:"to take legal action against someone in court"},
+        {word:"prescribe",def:"to authorize medical treatment or recommend a rule"},
+        {word:"proscribe",def:"to forbid, ban, or condemn something"},
+        {word:"discreet",def:"careful, tactful, keeping secrets"},
+        {word:"discrete",def:"separate, distinct, individual (discrete categories)"},
+        {word:"elicit",def:"to draw out a response or information from someone"},
+        {word:"illicit",def:"illegal or forbidden by law/custom"},
+        {word:"appraise",def:"to assess the value or quality of something"},
+        {word:"apprise",def:"to inform or notify someone about something"},
+        {word:"censor",def:"to suppress or delete unacceptable parts of media"},
+        {word:"censure",def:"to express strong official disapproval or criticism"},
+        {word:"emigrate",def:"to leave one's own country to live elsewhere permanently"},
+        {word:"immigrate",def:"to come into a foreign country to live there permanently"},
+        {word:"historic",def:"famous or important in history (a historic event)"},
+        {word:"historical",def:"related to the study of history (a historical novel)"},
+        {word:"accept",def:"to receive or agree to something willingly"},
+        {word:"except",def:"excluding, not including (everyone except John)"},
+        {word:"allusion",def:"an indirect reference to something"},
+        {word:"illusion",def:"a false perception or belief, something deceptive"}
+      ]}
   ]
 }
 ];
