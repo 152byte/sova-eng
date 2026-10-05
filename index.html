@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Unbounded:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--paper:#fcfbf6;--ink:#22304d;--blue:#2b52dd;--red:#e8524a;--yellow:#ffd23f;--green:#2fa36b;--pink:#ff8fb2;--purple:#7a4de8;--orange:#ff9f2e;--crimson:#e0217a;--line:rgba(43,82,221,.12)}
@@ -173,6 +174,41 @@ footer{position:relative;z-index:2;text-align:center;padding:26px;font-family:'C
 .match-def:last-child{border-bottom:none}
 .match-def b{color:var(--red);margin-right:8px;font-family:'Unbounded';font-size:.9rem}
 .match-word{font-family:'Unbounded';font-weight:700;color:var(--blue);font-size:1.2rem}
+#baliMap{height:62vh;min-height:380px;border:3px solid var(--ink);box-shadow:6px 8px 0 rgba(34,48,77,.35);border-radius:6px;z-index:1;background:#cfe8f5}
+.bali-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:10px 0 16px}
+.bali-budget{display:flex;align-items:center;gap:12px;font-weight:800;font-size:.9rem;flex-wrap:wrap}
+.bali-budget .lp-bar{width:240px}
+.bali-pin{background:none;border:none}
+.bali-pin span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:2px 3px 0 rgba(0,0,0,.3);font-size:17px;cursor:pointer}
+.bali-route-btns{display:flex;gap:10px}
+.tr-qty{display:flex;gap:10px;align-items:center;margin-top:10px}
+.tr-qty button{width:32px;height:32px;border:2px solid var(--ink);background:#fff;border-radius:6px;font-weight:900;font-size:1rem;cursor:pointer}
+.tr-qty span{font-weight:900;font-family:'Unbounded';font-size:.8rem}
+.tr-title{font-family:'Caveat',cursive;font-size:1.5rem;margin-top:20px;color:rgba(34,48,77,.85)}
+#baliTransport{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.tr-card{position:relative;text-align:left;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:12px 14px;cursor:pointer;box-shadow:4px 5px 0 rgba(34,48,77,.3);max-width:240px;transition:transform .15s;font-family:'Nunito',sans-serif;color:var(--ink)}
+.tr-card:hover{transform:translateY(-3px)}
+.tr-card.sel{border-color:var(--green);box-shadow:4px 5px 0 var(--green);background:#e2f6ea}
+.tr-card .tr-emoji{font-size:1.6rem}
+.tr-card .tr-name{font-weight:800;font-size:.95rem;margin:4px 0 2px}
+.tr-card .tr-price{font-family:'Press Start 2P',monospace;font-size:.58rem;color:var(--green);line-height:1.6}
+.tr-card .tr-desc{font-size:.8rem;font-weight:600;color:rgba(34,48,77,.75);margin-top:6px}
+#baliPlan{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;min-height:24px}
+.bali-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:6px 12px;font-weight:700;font-size:.85rem;box-shadow:2px 3px 0 rgba(34,48,77,.3)}
+.bali-chip button{background:none;border:none;cursor:pointer;color:var(--red);font-weight:900}
+.bali-modal{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px}
+.bali-modal[hidden]{display:none}
+.bali-card{position:relative;background:#fff;border:3px solid var(--ink);box-shadow:8px 10px 0 rgba(0,0,0,.4);max-width:520px;width:100%;max-height:88vh;overflow:auto;border-radius:8px}
+.bali-card img{width:100%;height:220px;object-fit:cover;display:block;background:#ddd}
+.bali-close{position:absolute;top:10px;right:10px;z-index:2;background:var(--red);color:#fff;border:2px solid #fff;border-radius:6px;font-size:.9rem;cursor:pointer;padding:6px 9px}
+.bali-info{padding:16px 20px 20px}
+.bali-info h3{font-family:'Unbounded';font-size:1.15rem;margin-bottom:6px}
+.bali-cat{display:inline-block;font-weight:800;font-size:.75rem;color:#fff;border-radius:99px;padding:4px 10px;margin-bottom:8px}
+.bali-price{font-family:'Press Start 2P',monospace;font-size:.72rem;color:var(--green);margin-bottom:10px;line-height:1.7}
+.bali-desc{font-size:.95rem;font-weight:600;color:rgba(34,48,77,.85);margin-bottom:14px}
+.bali-photos{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#f2f2f2;min-height:130px;align-items:center}
+.bali-photos img{width:160px;height:120px;object-fit:cover;border:2px solid var(--ink);border-radius:6px;flex:0 0 auto}
+.bali-nophoto{width:160px;height:120px;display:grid;place-items:center;font-size:3rem;background:#ddd;border:2px solid var(--ink);border-radius:6px;flex:0 0 auto}
 @media (max-width:600px){.item-text,.text-para,.click-para{font-size:1.02rem}.topic-grid{gap:24px 14px}#lesson-buttons{gap:28px 14px}.lesson-btn{padding:18px 24px 16px}.logo-owl{width:56px;height:56px}.sticky-m{margin:6px 5px 10px 0;font-size:1.2rem}}
 </style>
 </head>
@@ -272,6 +308,38 @@ footer{position:relative;z-index:2;text-align:center;padding:26px;font-family:'C
   <button class="game-close" id="gameClose">✕</button>
 </div>
 
+<section id="screen-bali" class="screen" style="position:fixed;inset:0;z-index:300;background:var(--paper);overflow:auto;padding:20px clamp(16px,4vw,48px)">
+  <button class="back" data-go="#/">← на главную</button>
+  <div class="bali-head">
+    <h2>Bali · Trip</h2>
+    <div class="bali-budget">
+      <span id="baliBudgetText"></span>
+      <div class="lp-bar"><i id="baliBar"></i></div>
+      <div class="bali-route-btns">
+        <button class="btn btn-primary" id="baliRoute">Построить маршрут</button>
+        <button class="btn btn-ghost" id="baliRouteClear">Сбросить</button>
+      </div>
+    </div>
+  </div>
+  <div id="baliMap"></div>
+  <div class="tr-title">Транспорт:</div>
+  <div id="baliTransport"></div>
+  <div class="tr-title">Твой план:</div>
+  <div id="baliPlan"></div>
+  <div class="bali-modal" id="baliModal" hidden>
+    <div class="bali-card">
+      <button class="bali-close" id="baliClose">✕</button>
+      <div class="bali-photos" id="baliPhotos"></div>
+      <div class="bali-info">
+        <h3 id="baliName"></h3>
+        <div class="bali-cat" id="baliCat"></div>
+        <div class="bali-price" id="baliPrice"></div>
+        <p class="bali-desc" id="baliDesc"></p>
+        <button class="btn btn-primary" id="baliAdd">Добавить в план</button>
+      </div>
+    </div>
+  </div>
+</section>
 <script src="lessons.js"></script>
 
 <script>
@@ -337,9 +405,12 @@ function confetti(el){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=
 </script>
 
 <script src="games.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="bali.js"></script>
 
 <script>
-function renderHome(){setPeek(false);const box=$('#lesson-buttons');box.innerHTML='';LESSONS.forEach((L,i)=>{const total=L.topics.reduce((s,t)=>s+(t.pairs?t.pairs.length:t.items.length),0);const b=document.createElement('button');b.className='lesson-btn';b.dataset.go=`#/lesson/${i+1}`;b.innerHTML=`<span class="lb-top">занятие</span><span class="lb-num">№ ${i+1}</span><span class="lb-sub">${L.topics.length} тем · ${total} заданий →</span>`;box.appendChild(b);});}
+function renderHome(){setPeek(false);const box=$('#lesson-buttons');box.innerHTML='';LESSONS.forEach((L,i)=>{const total=L.topics.reduce((s,t)=>s+(t.pairs?t.pairs.length:t.items.length),0);const b=document.createElement('button');b.className='lesson-btn';b.dataset.go=`#/lesson/${i+1}`;b.innerHTML=`<span class="lb-top">занятие</span><span class="lb-num">№ ${i+1}</span><span class="lb-sub">${L.topics.length} тем · ${total} заданий →</span>`;box.appendChild(b);});
+  const mb=document.createElement('button');mb.className='lesson-btn';mb.dataset.go='#/bali';mb.innerHTML='<span class="lb-top">занятие</span><span class="lb-num">№ 6</span><span class="lb-sub">уууулетаю на гаити (на бали мне пофек) →</span>';box.appendChild(mb);}
 function renderLesson(li){setPeek(false);const L=LESSONS[li];$('#lesson-title').textContent=L.title;const grid=$('#topic-grid');grid.innerHTML='';const prog=getProgress();let done=0;L.topics.forEach((t,i)=>{const key=`l${li+1}-${t.id}`;const finished=prog[key]&&prog[key].best>=prog[key].total;if(finished)done++;const count=t.pairs?t.pairs.length:t.items.length;const b=document.createElement('button');b.className='topic-card';b.style.setProperty('--tc',t.color);b.dataset.go=`#/lesson/${li+1}/${t.id}`;b.innerHTML=`<span class="tc-num">${i+1}</span><span class="tc-title">${esc(t.title)}</span><span class="tc-formula">${esc(t.formula)}</span><span class="tc-count">${count} заданий</span>`+(finished?`<span class="tc-done">✓</span>`:'');grid.appendChild(b);});$('#lp-fill').style.width=(done/L.topics.length*100)+'%';$('#lp-text').textContent=`решено ${done} / ${L.topics.length} тем`;if(done===L.topics.length){playSound('absolute_win');}show('#screen-lesson');}
 function buildClickPara(item){const p=document.createElement('p');p.className='click-para';const errors=[];const prepared=item.q.replace(/\[([^|\]]+)(?:\|([^\]]+))?\]/g,(m,err,fix)=>{errors.push({err:err.trim(),fix:(fix||'').trim()});return '\u0001'+(errors.length-1)+'\u0001';});const frag=document.createDocumentFragment();prepared.split(/\s+/).filter(Boolean).forEach(tok=>{const m=tok.match(/^([^\u0001]*)\u0001(\d+)\u0001([^\u0001]*)$/);if(m){if(m[1])frag.appendChild(document.createTextNode(m[1]));const e=errors[+m[2]];const s=document.createElement('span');s.className='w';s.textContent=e.err;s.dataset.error='1';if(e.fix)s.dataset.fix=e.fix;frag.appendChild(s);if(m[3])frag.appendChild(document.createTextNode(m[3]));}else{const s=document.createElement('span');s.className='w';s.textContent=tok;s.dataset.error='0';frag.appendChild(s);}frag.appendChild(document.createTextNode(' '));});p.appendChild(frag);return p;}
 
@@ -458,7 +529,7 @@ $('#reset-btn').addEventListener('click',resetTopic);
 $('#items').addEventListener('click',e=>{const w=e.target.closest('.w');if(!w)return;w.classList.toggle('sel');w.classList.remove('ok','bad');const nx=w.nextElementSibling;if(nx&&nx.classList.contains('reveal'))nx.remove();});
 $('#items').addEventListener('input',e=>{if(e.target.classList.contains('gap')){e.target.classList.remove('ok','bad');const nx=e.target.nextElementSibling;if(nx&&nx.classList.contains('reveal'))nx.remove();}});
 $('#items').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const gaps=[...$('#items').querySelectorAll('.gap')];const i=gaps.indexOf(document.activeElement);if(i>-1&&i<gaps.length-1){e.preventDefault();gaps[i+1].focus();}});
-function route(){const m=(location.hash||'').match(/^#\/lesson\/(\d+)(?:\/([a-z0-9-]+))?/i);if(!m){renderHome();show('#screen-home');return;}const li=+m[1]-1;if(!LESSONS[li]){renderHome();show('#screen-home');return;}if(!m[2]){renderLesson(li);return;}const t=LESSONS[li].topics.find(t=>t.id===m[2]);t?renderTopic(li,t):renderLesson(li);}
+function route(){const h=location.hash||'';if(h==='#/bali'){if(typeof showBali==='function'){showBali();}return;}const m=h.match(/^#\/lesson\/(\d+)(?:\/([a-z0-9-]+))?/i);if(!m){renderHome();show('#screen-home');return;}const li=+m[1]-1;if(!LESSONS[li]){renderHome();show('#screen-home');return;}if(!m[2]){renderLesson(li);return;}const t=LESSONS[li].topics.find(t=>t.id===m[2]);t?renderTopic(li,t):renderLesson(li);}
 window.addEventListener('hashchange',route);
 renderHome();route();
 </script>
